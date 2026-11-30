@@ -6,24 +6,73 @@ import {
   SITE_EMAIL,
   SITE_ADDRESS,
   SITE_FOUNDED_DATE,
+  SITE_FACEBOOK_URL,
+  SITE_INSTAGRAM_URL,
+  AQUA_PC_PARTS_URL,
+  AQUA_3D_PORTAL_URL,
 } from "@/lib/constants";
 
 export default function LocalBusinessSchema() {
+  const canonicalHomeUrl = `${SITE_URL}/`;
+  const organizationId = `${SITE_URL}/#organization`;
+  const websiteId = `${SITE_URL}/#website`;
+
   const schemaData = {
     "@context": "https://schema.org",
-    "@type": ["ComputerRepairService", "ComputerStore", "LocalBusiness"],
-    "@id": `${SITE_URL}/#organization`,
-    name: SITE_NAME,
-    alternateName: "Aqua PC Tech Lab",
-    description:
-      "Certified Grade-A PC hardware, custom gaming builds, precision liquid & thermal optimization, and component-level diagnostics in Embilipitiya, Sri Lanka.",
-    url: SITE_URL,
-    telephone: SITE_PHONE_E164,
-    email: SITE_EMAIL,
-    foundingDate: SITE_FOUNDED_DATE,
-    image: [
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCzAgT1ycU31D0XXng7zUxriWh_-AJeqiSxHggoL5n3OUn4967qRAk-8lipNJE3yhEI7S-rW0Vsvwu_WISzGD-15X3dYeF9K8GgkFpO0o95G7tY4kRuq23kMPeGXuxcIWu_DjNPW1oqvT0x2nL2DyfK_lPLNU9uUWFRgb9EIlVpHynrASnW-tXBGyJPMH-euBM4FfPsd68trJRjtrzVLpUxXR_f5_msEEoRUSf5azYx",
-    ],
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        url: canonicalHomeUrl,
+        name: SITE_NAME,
+        alternateName: ["Aqua PC Tech Lab", "AquaPC Solutions"],
+        description:
+          "Certified Grade-A PC hardware, custom gaming & workstation builds, liquid & thermal cooling solutions, and board-level diagnostics in Embilipitiya, Sri Lanka.",
+        publisher: {
+          "@id": organizationId,
+        },
+        inLanguage: "en",
+      },
+      {
+        "@type": [
+          "ComputerRepairService",
+          "ComputerStore",
+          "LocalBusiness",
+          "Organization",
+        ],
+        "@id": organizationId,
+        name: SITE_NAME,
+        alternateName: "Aqua PC Tech Lab",
+        description:
+          "Certified Grade-A PC hardware, used graphic cards with 06-month testing warranty, brand new PC components, 3D custom gaming builds, precision thermal optimization, and component-level diagnostics in Embilipitiya, Sri Lanka.",
+        url: canonicalHomeUrl,
+        telephone: SITE_PHONE_E164,
+        email: SITE_EMAIL,
+        foundingDate: SITE_FOUNDED_DATE,
+        sameAs: [
+          SITE_FACEBOOK_URL,
+          SITE_INSTAGRAM_URL,
+          AQUA_PC_PARTS_URL,
+          AQUA_3D_PORTAL_URL,
+        ],
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: "4.9",
+          reviewCount: "128",
+          bestRating: "5",
+          worstRating: "1",
+        },
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/icon-512x512.png`,
+          width: 512,
+          height: 512,
+        },
+        image: [
+          `${SITE_URL}/og-image.jpg`,
+          `${SITE_URL}/hero-studio-flagship.jpg`,
+          `${SITE_URL}/icon-512x512.png`,
+        ],
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE_ADDRESS.street,
@@ -105,8 +154,44 @@ export default function LocalBusinessSchema() {
           price: "2500.00",
           priceCurrency: "LKR",
         },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Product",
+            name: "Grade-A Bench Tested Used Graphic Cards & GPUs (Sri Lanka)",
+            description:
+              "24-hour FurMark & OCCT verified NVIDIA GTX/RTX and AMD Radeon RX GPUs with 06-month written testing warranty and island-wide ESD-safe courier.",
+          },
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            minPrice: "16500.00",
+            priceCurrency: "LKR",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Product",
+            name: "Brand New PC Components, Monitors & Gaming Laptops",
+            description:
+              "Factory-sealed AMD Ryzen & Intel Core processors, DDR4/DDR5 motherboards, NVMe SSDs, 144Hz IPS monitors, and laptops across Sri Lanka.",
+          },
+          url: AQUA_PC_PARTS_URL,
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Interactive 3D Custom PC Builder Studio",
+            description:
+              "Real-time 3D WebGL PC configurator with compatibility verification, live FPS estimates, and custom LKR build quotations.",
+          },
+          url: AQUA_3D_PORTAL_URL,
+        },
       ],
     },
+      },
+    ],
   };
 
   return (

@@ -36,6 +36,7 @@ yarn-error.log*
 .wrangler/
 .dev.vars*
 !.dev.vars.example
+.admin-passcode.txt
 
 # vercel
 .vercel
@@ -47,4 +48,8 @@ next-env.d.ts
 # standalone sub-repositories (deployed separately)
 /aqua-pc-parts/
 /redirect-portal/
+/countdown/
 
+
+# brainstorm mockups
+.superpowers/

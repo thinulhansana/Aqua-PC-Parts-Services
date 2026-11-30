@@ -1,5 +1,5 @@
 export const SITE_NAME = "Aqua PC Solutions";
-export const SITE_TAGLINE = "PC Hardware, Lab & Web Studio";
+export const SITE_TAGLINE = "PC Parts, Custom Builds & Lab";
 export const SITE_EST = "EST. 11.06.2026";
 export const SITE_FOUNDED_DATE = "November 6, 2026";
 export const SITE_FOUNDER = "S.L.K Thinul Hansana";
@@ -20,7 +20,7 @@ export const SITE_WHATSAPP_URL = "https://wa.me/message/CYZRQDEHLIRZF1";
 export const SITE_MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Embilipitiya,+Sri+Lanka";
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://aquapcsolutions.yyth.workers.dev";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://aquapcsolutions.pages.dev";
 export const SITE_FACEBOOK_URL =
   process.env.NEXT_PUBLIC_SITE_FACEBOOK_URL ||
   "https://www.facebook.com/aquapcsolutions";
@@ -29,10 +29,23 @@ export const SITE_INSTAGRAM_URL =
   process.env.NEXT_PUBLIC_SITE_INSTAGRAM_URL ||
   "https://www.instagram.com/aquapcsolutions/";
 export const SITE_INSTAGRAM_HANDLE = "@aquapcsolutions";
+export const SITE_TIKTOK_URL =
+  process.env.NEXT_PUBLIC_SITE_TIKTOK_URL ||
+  "https://www.tiktok.com/@thinulhansana669";
+export const SITE_TIKTOK_HANDLE = "@thinulhansana669";
+export const SITE_TELEGRAM_URL =
+  process.env.NEXT_PUBLIC_SITE_TELEGRAM_URL ||
+  "https://t.me/aquapcdeals";
+export const SITE_TELEGRAM_HANDLE = "@aquapcdeals";
+export const SITE_IKMAN_STORE_URL =
+  process.env.NEXT_PUBLIC_SITE_IKMAN_STORE_URL ||
+  "https://ikman.lk/en/shops/aquapcsolutions";
 export const AQUA_PC_PARTS_SITE_NAME = "Aqua PC Parts";
 export const AQUA_PC_PARTS_URL =
   process.env.NEXT_PUBLIC_AQUA_PC_PARTS_URL || "https://aquapcparts.pages.dev";
 export const AQUA_PC_PARTS_CONTACT_URL = `${AQUA_PC_PARTS_URL}/contact.html`;
+export const AQUA_PC_PARTS_USED_URL = `${AQUA_PC_PARTS_URL}/used-parts.html`;
+export const AQUA_PC_PARTS_NEW_URL = `${AQUA_PC_PARTS_URL}/brand-new-parts.html`;
 export const AQUA_3D_PORTAL_URL =
   process.env.NEXT_PUBLIC_AQUA_3D_PORTAL_URL || "https://aquapc3dportal.pages.dev";
 
@@ -51,11 +64,10 @@ export const SITE_HOURS = {
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Shop", href: AQUA_PC_PARTS_URL },
-  { label: "Web Design", href: "/web-development" },
-  { label: "3D Studio", href: "/studio-3d" },
-  { label: "AI Lab", href: "/ai-lab" },
+  { label: "3D Builder", href: AQUA_3D_PORTAL_URL },
   { label: "Services", href: "/services" },
   { label: "Pricing", href: "/pricing" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -63,10 +75,9 @@ export const FOOTER_LINKS = {
   products: {
     title: "Aqua PC Parts",
     links: [
-      { label: "3D PC Rig Studio", href: "/studio-3d" },
-      { label: "Aqua AI Hardware Lab", href: "/ai-lab" },
-      { label: "Used Parts (358+)", href: `${AQUA_PC_PARTS_URL}/used-parts` },
-      { label: "Brand New Parts", href: `${AQUA_PC_PARTS_URL}/brand-new-parts` },
+      { label: "3D PC Builder Studio", href: AQUA_3D_PORTAL_URL },
+      { label: "Used Parts (310+)", href: AQUA_PC_PARTS_USED_URL },
+      { label: "Brand New Parts", href: AQUA_PC_PARTS_NEW_URL },
       { label: "Processors", href: getAquaPcPartsUrl("processors") },
       { label: "VGA Cards", href: getAquaPcPartsUrl("vga-cards") },
       { label: "Motherboards", href: getAquaPcPartsUrl("motherboards") },
@@ -80,8 +91,6 @@ export const FOOTER_LINKS = {
   services: {
     title: "Services",
     links: [
-      { label: "Business & Personal Websites", href: "/web-development" },
-      { label: "Website Cost Estimator", href: "/web-development#estimator" },
       { label: "Diagnostics & Repair", href: "/services#srv-01" },
       { label: "Custom Builds & Liquid Cooling", href: "/services#srv-02" },
       { label: "Thermal & Cooling Upgrades", href: "/services#srv-03" },
@@ -100,6 +109,8 @@ export const FOOTER_LINKS = {
       { label: "WhatsApp Support", href: SITE_WHATSAPP_URL },
       { label: "Facebook Page", href: SITE_FACEBOOK_URL },
       { label: "Instagram Profile", href: SITE_INSTAGRAM_URL },
+      { label: "TikTok Channel", href: SITE_TIKTOK_URL },
+      { label: "Telegram Drops", href: SITE_TELEGRAM_URL },
     ],
   },
 } as const;
@@ -112,6 +123,6 @@ export const TRUST_BADGES = [
 ] as const;
 
 export const TECH_SPECS_LINE =
-  "ESD-Safe Precision Lab · Custom Web Development · Embilipitiya, Sri Lanka";
+  "ESD-Safe Precision Lab · Grade-A Tested Parts · Embilipitiya, Sri Lanka";
 
 export const LOGO_SRC = "/logo.jpg";

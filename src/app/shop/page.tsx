@@ -16,6 +16,10 @@ export const metadata: Metadata = {
     "SSD",
     "PC components Sri Lanka",
   ],
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function Page() {

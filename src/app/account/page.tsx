@@ -8,6 +8,10 @@ export const metadata: Metadata = {
   title: "Customer Account Portal | Aqua PC Solutions",
   description:
     "Manage your Aqua PC Solutions profile, saved PC specification blueprint, and service requests.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default async function AccountRoutePage() {
@@ -23,7 +27,12 @@ export default async function AccountRoutePage() {
     id: session.user.id || "",
     name: session.user.name || session.user.email.split("@")[0],
     email: session.user.email,
-    provider: session.user.provider === "google" ? "google" : "credentials",
+    provider:
+      session.user.provider === "google" ||
+        session.user.provider === "facebook" ||
+        session.user.provider === "firebase"
+        ? session.user.provider
+        : "credentials",
     image: session.user.image || undefined,
     phone: "",
     rigSpecs: "",

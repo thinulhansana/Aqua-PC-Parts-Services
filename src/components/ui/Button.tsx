@@ -59,7 +59,9 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const baseStyles = [
-    "inline-flex items-center justify-center",
+    /\bhidden\b/.test(className)
+      ? "items-center justify-center"
+      : "inline-flex items-center justify-center",
     "font-jakarta font-semibold",
     "transition-all duration-200 ease-out",
     "cursor-pointer select-none",

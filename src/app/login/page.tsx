@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   title: "Sign In & Create Account | Aqua PC Solutions",
   description:
     "Sign in with Google or Email & Password to access your Aqua PC Solutions client portal, save rig specifications, and prefill consultation requests.",
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function LoginRoutePage() {

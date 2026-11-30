@@ -1,11 +1,16 @@
 "use client";
 
-import React, { useState, useId, useEffect, useRef } from "react";
+import React, { useState, useId, useEffect } from "react";
 import { signIn, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { EASE_PREMIUM } from "@/components/ui/MotionPrimitives";
-import { useFirebaseAuth } from "@/components/firebase/FirebaseContext";
+import {
+  signInWithFirebaseProvider,
+  consumeFirebaseRedirectResult,
+  mapFirebaseAuthError,
+  type FirebaseSocialProvider,
+} from "@/lib/firebase-auth-client";
 
 export type AuthMode = "signin" | "register";
 
@@ -103,7 +108,6 @@ export default function AuthPanel({
 }: AuthPanelProps) {
   const router = useRouter();
   const { update: updateSession } = useSession();
-  const { signInWithGoogle: signInWithFirebaseGoogle } = useFirebaseAuth();
   const tabGroupId = useId();
   const formId = useId();
   const safeCallbackUrl = sanitizeCallbackUrl(callbackUrl);
@@ -115,12 +119,40 @@ export default function AuthPanel({
   const [showPassword, setShowPassword] = useState(false);
 
   const [isLoading, setIsLoading] = useState(false);
-  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const [socialLoading, setSocialLoading] = useState<FirebaseSocialProvider | null>(null);
+  const isGoogleLoading = socialLoading === "google";
+  const isFacebookLoading = socialLoading === "facebook";
   const [errorMsg, setErrorMsg] = useState<string | null>(
     initialError ? AUTH_ERROR_MESSAGES[initialError] || AUTH_ERROR_MESSAGES.Default : null
   );
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
-  const popupTimerRef = useRef<number | null>(null);
+
+  const completeFirebaseSignIn = React.useCallback(
+    async (idToken: string, targetCallback: string) => {
+      const signInRes = await signIn("firebase", {
+        idToken,
+        redirect: false,
+      });
+
+      if (!signInRes || signInRes.error) {
+        setErrorMsg("Could not sync your Firebase session with Aqua Lab Portal. Please try again.");
+        setSocialLoading(null);
+        return;
+      }
+
+      setSuccessMsg("Verified with Firebase! Syncing your Aqua Lab session...");
+      await updateSession();
+      router.refresh();
+      setTimeout(() => {
+        if (onSuccess) {
+          onSuccess(targetCallback);
+        } else {
+          router.push(targetCallback);
+        }
+      }, 300);
+    },
+    [onSuccess, router, updateSession]
+  );
 
   useEffect(() => {
     setMode(initialMode);
@@ -133,52 +165,25 @@ export default function AuthPanel({
   }, [initialMode, initialError]);
 
   useEffect(() => {
-    const clearPopupWatcher = () => {
-      if (popupTimerRef.current !== null) {
-        window.clearInterval(popupTimerRef.current);
-        popupTimerRef.current = null;
-      }
-    };
-
-    const handleOAuthMessage = async (event: MessageEvent) => {
-      const origin = event.origin;
-      const isTrustedOrigin =
-        origin === window.location.origin ||
-        origin.endsWith(".run.app") ||
-        origin.includes("localhost");
-      if (!isTrustedOrigin) return;
-
-      const payload = event.data as { type?: string; error?: string } | null;
-      if (!payload || typeof payload !== "object") return;
-
-      if (payload.type === "OAUTH_AUTH_SUCCESS") {
-        clearPopupWatcher();
-        setIsGoogleLoading(false);
-        setErrorMsg(null);
-        setSuccessMsg("Google account verified! Syncing your Aqua session...");
-        await updateSession();
-        router.refresh();
-        window.setTimeout(() => {
-          if (onSuccess) {
-            onSuccess(safeCallbackUrl);
-          } else {
-            router.push(safeCallbackUrl);
-          }
-        }, 300);
-      } else if (payload.type === "OAUTH_AUTH_ERROR") {
-        clearPopupWatcher();
-        setIsGoogleLoading(false);
-        const code = typeof payload.error === "string" ? payload.error : "Default";
-        setErrorMsg(AUTH_ERROR_MESSAGES[code] || AUTH_ERROR_MESSAGES.Default);
-      }
-    };
-
-    window.addEventListener("message", handleOAuthMessage);
+    let active = true;
+    consumeFirebaseRedirectResult()
+      .then((res) => {
+        if (!active || !res) return;
+        setSocialLoading(res.provider);
+        return completeFirebaseSignIn(
+          res.idToken,
+          sanitizeCallbackUrl(res.callbackUrl || safeCallbackUrl)
+        );
+      })
+      .catch((err) => {
+        if (!active) return;
+        setSocialLoading(null);
+        setErrorMsg(mapFirebaseAuthError(err, "Social"));
+      });
     return () => {
-      clearPopupWatcher();
-      window.removeEventListener("message", handleOAuthMessage);
+      active = false;
     };
-  }, [onSuccess, router, safeCallbackUrl, updateSession]);
+  }, [completeFirebaseSignIn, safeCallbackUrl]);
 
   const strength = getPasswordStrength(password);
 
@@ -188,107 +193,39 @@ export default function AuthPanel({
     setSuccessMsg(null);
   };
 
-  const handleGoogleLogin = async () => {
+  const handleFirebaseSocialLogin = async (provider: FirebaseSocialProvider) => {
     setErrorMsg(null);
     setSuccessMsg(null);
-
-    if (!googleEnabled) {
-      setIsGoogleLoading(true);
-      try {
-        const fbUser = await signInWithFirebaseGoogle();
-        if (fbUser) {
-          setSuccessMsg("Google account verified! Syncing your Aqua Cloud session...");
-          window.setTimeout(() => {
-            if (onSuccess) {
-              onSuccess(safeCallbackUrl);
-            } else {
-              router.push("/studio-3d");
-            }
-          }, 300);
-        } else {
-          setErrorMsg(
-            "Google Sign-In was canceled or blocked. Please allow popups or sign in with Email & Password below."
-          );
-        }
-      } finally {
-        setIsGoogleLoading(false);
-      }
-      return;
-    }
+    const label = provider === "facebook" ? "Facebook" : "Google";
 
     try {
-      setIsGoogleLoading(true);
-      const isInIframe =
-        typeof window !== "undefined" && window.self !== window.top;
-
-      if (isInIframe) {
-        const res = await signIn("google", {
-          redirect: false,
-          callbackUrl: "/api/auth/popup-close",
-        });
-
-        if (!res?.url) {
-          setIsGoogleLoading(false);
-          setErrorMsg(
-            (res?.error && AUTH_ERROR_MESSAGES[res.error]) ||
-              "Unable to start Google Sign-In. Please try again."
-          );
-          return;
-        }
-
-        const parsedUrl = new URL(res.url, window.location.origin);
-        const isGoogleHost =
-          parsedUrl.protocol === "https:" &&
-          (parsedUrl.hostname === "accounts.google.com" ||
-            parsedUrl.hostname.endsWith(".google.com"));
-
-        if (!isGoogleHost) {
-          const errParam = parsedUrl.searchParams.get("error") || "OAuthSignin";
-          setIsGoogleLoading(false);
-          setErrorMsg(
-            AUTH_ERROR_MESSAGES[errParam] || AUTH_ERROR_MESSAGES.Default
-          );
-          return;
-        }
-
-        const width = 520;
-        const height = 660;
-        const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
-        const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
-
-        const popup = window.open(
-          parsedUrl.toString(),
-          "aqua_google_oauth",
-          `width=${width},height=${height},left=${left},top=${top},noopener=no,noreferrer=no`
-        );
-
-        if (!popup) {
-          setIsGoogleLoading(false);
-          setErrorMsg(
-            "Popup blocked by your browser. Please allow popups for this site and click Continue with Google again."
-          );
-          return;
-        }
-
-        if (popupTimerRef.current !== null) {
-          window.clearInterval(popupTimerRef.current);
-        }
-        popupTimerRef.current = window.setInterval(() => {
-          if (popup.closed) {
-            if (popupTimerRef.current !== null) {
-              window.clearInterval(popupTimerRef.current);
-              popupTimerRef.current = null;
-            }
-            setIsGoogleLoading(false);
-          }
-        }, 500);
+      setSocialLoading(provider);
+      const result = await signInWithFirebaseProvider(provider, safeCallbackUrl);
+      if (result.status === "redirecting") {
         return;
       }
-
-      await signIn("google", { callbackUrl: safeCallbackUrl });
-    } catch {
-      setIsGoogleLoading(false);
-      setErrorMsg("Unable to start Google Sign-In. Please try again.");
+      await completeFirebaseSignIn(result.idToken, safeCallbackUrl);
+    } catch (err) {
+      if (provider === "google" && googleEnabled) {
+        const msg = mapFirebaseAuthError(err, label);
+        const code =
+          err && typeof err === "object" && "code" in err
+            ? String((err as { code?: unknown }).code || "")
+            : "";
+        if (code === "auth/unauthorized-domain" || code === "auth/operation-not-allowed") {
+          try {
+            await signIn("google", { callbackUrl: safeCallbackUrl });
+            return;
+          } catch {
+            // fall through to show Firebase diagnostic message
+          }
+        }
+        setSocialLoading(null);
+        setErrorMsg(msg);
+        return;
+      }
+      setSocialLoading(null);
+      setErrorMsg(mapFirebaseAuthError(err, label));
     }
   };
 
@@ -376,7 +313,7 @@ export default function AuthPanel({
     }
   };
 
-  const busy = isLoading || isGoogleLoading;
+  const busy = isLoading || socialLoading !== null;
 
   return (
     <div className="relative flex flex-col gap-space-md p-6 sm:p-8 bg-surface-container-low/95 backdrop-blur-2xl text-on-surface">
@@ -412,11 +349,11 @@ export default function AuthPanel({
         )}
       </div>
 
-      {/* Continue with Google Button */}
+      {/* Continue with Google & Facebook (Firebase Auth) */}
       <div className="flex flex-col gap-2">
         <motion.button
           type="button"
-          onClick={handleGoogleLogin}
+          onClick={() => handleFirebaseSocialLogin("google")}
           disabled={busy}
           whileTap={{ scale: 0.99 }}
           className="w-full py-3 px-4 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant/40 hover:border-primary/45 text-on-surface font-jakarta font-semibold text-body-md flex items-center justify-center gap-3 shadow-sm hover:shadow-cyan-glow transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
@@ -453,6 +390,36 @@ export default function AuthPanel({
           )}
           <span>
             {isGoogleLoading ? "Connecting to Google..." : "Continue with Google"}
+          </span>
+        </motion.button>
+
+        <motion.button
+          type="button"
+          onClick={() => handleFirebaseSocialLogin("facebook")}
+          disabled={busy}
+          whileTap={{ scale: 0.99 }}
+          className="w-full py-3 px-4 rounded-xl bg-[#1877F2] hover:bg-[#166FE5] border border-[#1877F2]/70 text-white font-jakarta font-semibold text-body-md flex items-center justify-center gap-3 shadow-sm transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          {isFacebookLoading ? (
+            <span className="material-symbols-outlined text-[20px] text-white animate-spin">
+              progress_activity
+            </span>
+          ) : (
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="shrink-0"
+            >
+              <path
+                fill="currentColor"
+                d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.026 4.388 11.022 10.125 11.927v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.931-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.095 24 18.099 24 12.073Z"
+              />
+            </svg>
+          )}
+          <span>
+            {isFacebookLoading ? "Connecting to Facebook..." : "Continue with Facebook"}
           </span>
         </motion.button>
       </div>

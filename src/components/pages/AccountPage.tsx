@@ -164,11 +164,17 @@ export default function AccountPage({ initialProfile }: AccountPageProps) {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container border border-primary/30 font-mono text-[10px] uppercase tracking-widest text-primary">
                     <span className="material-symbols-outlined text-[13px]">
-                      {profile.provider === "google" ? "verified_user" : "mail"}
+                      {profile.provider === "google" || profile.provider === "facebook" || profile.provider === "firebase"
+                        ? "verified_user"
+                        : "mail"}
                     </span>
                     {profile.provider === "google"
                       ? "Google Account"
-                      : "Email Account"}
+                      : profile.provider === "facebook"
+                        ? "Facebook Account"
+                        : profile.provider === "firebase"
+                          ? "Firebase Account"
+                          : "Email Account"}
                   </span>
                   <span className="font-mono text-[11px] text-outline">
                     MEMBER SINCE // {memberDate.toUpperCase()}

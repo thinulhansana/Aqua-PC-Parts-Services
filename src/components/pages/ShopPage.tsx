@@ -7,6 +7,8 @@ import {
   AQUA_PC_PARTS_SITE_NAME,
   AQUA_PC_PARTS_URL,
   AQUA_PC_PARTS_CONTACT_URL,
+  AQUA_PC_PARTS_USED_URL,
+  AQUA_PC_PARTS_NEW_URL,
   AQUA_3D_PORTAL_URL,
 } from "@/lib/constants";
 import { CircuitFlowBackdrop, fadeUpVariants } from "@/components/ui/MotionPrimitives";
@@ -83,13 +85,13 @@ export default function ShopPage() {
 
         <div className="flex flex-wrap items-center justify-center gap-2 pt-space-xs border-t border-outline-variant/15 w-full">
           <a
-            href={`${AQUA_PC_PARTS_URL}/used-parts.html`}
+            href={AQUA_PC_PARTS_USED_URL}
             className="px-3 py-1.5 rounded-lg bg-surface-container-high/70 hover:bg-surface-bright text-on-surface-variant hover:text-primary font-mono text-label-tech border border-outline-variant/25 transition-colors"
           >
-            Used Parts (358+)
+            Used Parts (310+)
           </a>
           <a
-            href={`${AQUA_PC_PARTS_URL}/brand-new-parts.html`}
+            href={AQUA_PC_PARTS_NEW_URL}
             className="px-3 py-1.5 rounded-lg bg-surface-container-high/70 hover:bg-surface-bright text-on-surface-variant hover:text-secondary font-mono text-label-tech border border-outline-variant/25 transition-colors"
           >
             Brand New Parts

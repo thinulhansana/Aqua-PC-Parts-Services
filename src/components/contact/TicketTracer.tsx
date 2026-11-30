@@ -10,6 +10,26 @@ interface TicketTracerProps {
   initialTicketId?: string;
 }
 
+interface TicketTelemetry {
+  ticketId: string;
+  customerName: string;
+  item: string;
+  dest: string;
+  stage: number;
+  workshopStage: number;
+  telemetry: string;
+  furmarkTemp: string;
+  hotspotDelta: string;
+  occtStatus: string;
+  vramStatus: string;
+  warrantyUntil: string;
+  engineer: string;
+  eta: string;
+  verified: boolean;
+}
+
+const DEMO_TICKET_PILLS = ["AQ-48219", "AQP-2026-884", "AQP-2026-519"];
+
 const WORKSHOP_STAGES = [
   { num: "01", label: "Intake Logged", note: "Serials & visual check recorded" },
   { num: "02", label: "Bench Diagnosis", note: "Fault isolation & thermal check" },
@@ -24,22 +44,49 @@ export default function TicketTracer({ initialTicketId }: TicketTracerProps) {
   const [queriedId, setQueriedId] = useState<string | null>(
     initialTicketId || null
   );
+  const [ticketData, setTicketData] = useState<TicketTelemetry | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const lookupTicket = async (rawId: string) => {
+    const cleaned = rawId.trim().toUpperCase();
+    if (!cleaned) return;
+    setTicketInput(cleaned);
+    setQueriedId(cleaned);
+    setIsLoading(true);
+    try {
+      const res = await fetch(
+        `/api/tickets?id=${encodeURIComponent(cleaned)}`,
+        { cache: "no-store" }
+      );
+      if (res.ok) {
+        const json = (await res.json()) as {
+          ok?: boolean;
+          ticket?: TicketTelemetry;
+        };
+        if (json?.ok && json.ticket) {
+          setTicketData(json.ticket);
+        }
+      }
+    } catch {
+      // Keep UI functional offline or without backend
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   useEffect(() => {
     if (initialTicketId) {
-      setTicketInput(initialTicketId);
-      setQueriedId(initialTicketId);
+      void lookupTicket(initialTicketId);
     }
   }, [initialTicketId]);
 
   const handlePrepareInquiry = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleaned = ticketInput.trim().toUpperCase();
-    if (!cleaned) return;
-    setQueriedId(cleaned);
+    void lookupTicket(ticketInput);
   };
 
   const activeTicket = queriedId || ticketInput.trim().toUpperCase();
+  const activeStage = ticketData?.workshopStage ?? 0;
   const whatsappStatusUrl = buildWhatsAppUrl(
     activeTicket
       ? `Hi ${SITE_NAME}, I'd like a workshop status update for my Ticket ID: ${activeTicket}.`
@@ -89,10 +136,31 @@ export default function TicketTracer({ initialTicketId }: TicketTracerProps) {
             whileTap={{ scale: 0.96 }}
             className="px-space-lg py-space-sm rounded-lg bg-primary text-on-primary hover:bg-primary-fixed-dim font-syne text-title-md transition-all shrink-0"
             type="submit"
+            disabled={isLoading}
           >
-            Prepare Check
+            {isLoading ? "Checking..." : "Check Status"}
           </motion.button>
         </form>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-on-surface-variant mr-1">
+            Live Demos:
+          </span>
+          {DEMO_TICKET_PILLS.map((demoId) => (
+            <button
+              key={demoId}
+              type="button"
+              onClick={() => void lookupTicket(demoId)}
+              className={`px-2 py-0.5 rounded border font-mono text-[11px] transition-colors ${
+                activeTicket === demoId
+                  ? "bg-primary/20 border-primary text-primary font-bold"
+                  : "bg-surface-container border-outline-variant/25 text-on-surface-variant hover:text-primary"
+              }`}
+            >
+              {demoId}
+            </button>
+          ))}
+        </div>
 
         <AnimatePresence mode="wait">
           <motion.div
@@ -105,28 +173,99 @@ export default function TicketTracer({ initialTicketId }: TicketTracerProps) {
             <div className="flex items-center justify-between flex-wrap gap-2 pb-space-xs border-b border-outline-variant/15">
               <span className="font-mono text-label-tech text-on-surface font-bold">
                 {activeTicket
-                  ? `REFERENCE READY: ${activeTicket}`
+                  ? `TICKET ${activeTicket}${ticketData?.verified ? " · VERIFIED LAB LOG" : ""}`
                   : "6-STAGE WORKSHOP PROCESS"}
               </span>
               <span className="px-space-xs py-0.5 rounded bg-secondary/15 text-secondary font-mono text-[10px] font-bold">
-                EMBILIPITIYA BENCH
+                {ticketData ? ticketData.eta : "EMBILIPITIYA BENCH"}
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-space-xs">
-              {WORKSHOP_STAGES.map((stage) => (
-                <div
-                  key={stage.num}
-                  className="p-2 rounded bg-surface-container-high/60 border border-outline-variant/10 flex flex-col gap-0.5"
-                >
-                  <span className="font-mono text-[10px] text-primary font-bold">
-                    {stage.num} // {stage.label}
-                  </span>
-                  <span className="text-[11px] text-on-surface-variant leading-tight">
-                    {stage.note}
+            {ticketData && (
+              <div className="p-space-sm rounded-lg bg-surface-container-high/80 border border-primary/25 flex flex-col gap-2">
+                <div className="flex items-start justify-between gap-2 flex-wrap">
+                  <div>
+                    <div className="font-mono text-[10px] text-primary uppercase font-bold tracking-wider">
+                      24H LAB BENCH-TEST &amp; WARRANTY CERTIFICATE
+                    </div>
+                    <div className="font-syne text-title-sm text-on-surface mt-0.5">
+                      {ticketData.item}
+                    </div>
+                    <div className="text-[11px] text-on-surface-variant">
+                      {ticketData.dest} · Lead Engineer: {ticketData.engineer}
+                    </div>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-secondary/15 border border-secondary/30 text-secondary font-mono text-[10px] font-bold">
+                    {ticketData.verified ? "✔ BENCH PASSED" : "⏳ IN QUEUE"}
                   </span>
                 </div>
-              ))}
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 pt-1">
+                  <div className="px-2 py-1.5 rounded bg-surface-container border border-outline-variant/15">
+                    <span className="block font-mono text-[9px] text-on-surface-variant uppercase">
+                      FurMark Peak
+                    </span>
+                    <strong className="font-mono text-[11px] text-primary">
+                      {ticketData.furmarkTemp}
+                    </strong>
+                  </div>
+                  <div className="px-2 py-1.5 rounded bg-surface-container border border-outline-variant/15">
+                    <span className="block font-mono text-[9px] text-on-surface-variant uppercase">
+                      OCCT Stability
+                    </span>
+                    <strong className="font-mono text-[11px] text-secondary">
+                      {ticketData.occtStatus}
+                    </strong>
+                  </div>
+                  <div className="px-2 py-1.5 rounded bg-surface-container border border-outline-variant/15">
+                    <span className="block font-mono text-[9px] text-on-surface-variant uppercase">
+                      Warranty Status
+                    </span>
+                    <strong className="font-mono text-[11px] text-on-surface">
+                      {ticketData.warrantyUntil}
+                    </strong>
+                  </div>
+                </div>
+                <div className="text-[11px] font-mono text-on-surface-variant bg-surface-container/70 px-2 py-1 rounded border border-outline-variant/10">
+                  Log: {ticketData.telemetry}
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-space-xs">
+              {WORKSHOP_STAGES.map((stage, idx) => {
+                const stepNum = idx + 1;
+                const isReached = activeStage > 0 && stepNum <= activeStage;
+                const isCurrent = activeStage > 0 && stepNum === activeStage;
+                return (
+                  <div
+                    key={stage.num}
+                    className={`p-2 rounded border flex flex-col gap-0.5 transition-colors ${
+                      isCurrent
+                        ? "bg-primary/15 border-primary/50"
+                        : isReached
+                          ? "bg-secondary/10 border-secondary/30"
+                          : "bg-surface-container-high/60 border-outline-variant/10"
+                    }`}
+                  >
+                    <span
+                      className={`font-mono text-[10px] font-bold ${
+                        isCurrent
+                          ? "text-primary"
+                          : isReached
+                            ? "text-secondary"
+                            : "text-primary"
+                      }`}
+                    >
+                      {isReached ? "✔ " : ""}
+                      {stage.num} // {stage.label}
+                    </span>
+                    <span className="text-[11px] text-on-surface-variant leading-tight">
+                      {stage.note}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
 
             <div className="flex flex-wrap items-center gap-space-xs pt-space-xs">

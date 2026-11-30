@@ -9,7 +9,6 @@ import { NAV_LINKS, SITE_NAME, SITE_TAGLINE, SITE_EST, LOGO_SRC } from "@/lib/co
 import Button from "@/components/ui/Button";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import { useAuthModal } from "@/components/auth/AuthContext";
-import { useFirebaseAuth } from "@/components/firebase/FirebaseContext";
 import { EASE_PREMIUM } from "@/components/ui/MotionPrimitives";
 import { usePathname } from "next/navigation";
 
@@ -30,7 +29,6 @@ export default function Header() {
   const userMenuRef = useRef<HTMLDivElement>(null);
 
   const { data: session, status } = useSession();
-  const { firebaseUser, signOutFirebase } = useFirebaseAuth();
   const { openAuthModal } = useAuthModal();
 
   useEffect(() => {
@@ -69,47 +67,21 @@ export default function Header() {
     };
   }, [userMenuOpen]);
 
-  const nextUser = session?.user;
-  const user = nextUser
-    ? {
-        name: nextUser.name,
-        email: nextUser.email,
-        image: nextUser.image,
-        provider: nextUser.provider || "credentials",
-      }
-    : firebaseUser
-    ? {
-        name: firebaseUser.displayName,
-        email: firebaseUser.email,
-        image: firebaseUser.photoURL,
-        provider: "google",
-      }
-    : null;
-  const isAuthenticated = Boolean(user);
+  const user = session?.user;
+  const isAuthenticated = status === "authenticated" && Boolean(user);
   const firstName =
     (user?.name || user?.email?.split("@")[0] || "Account").split(" ")[0];
-
-  const handleUnifiedSignOut = async () => {
-    setUserMenuOpen(false);
-    setMobileOpen(false);
-    if (firebaseUser) {
-      await signOutFirebase();
-    }
-    if (status === "authenticated") {
-      await signOut({ callbackUrl: "/" });
-    }
-  };
 
   return (
     <header className="fixed top-0 inset-x-0 z-50">
       <motion.div
-        className="mx-auto mt-3 max-w-7xl px-4"
+        className="mx-auto mt-3 max-w-[1440px] px-4 sm:px-6 lg:px-8"
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
         <nav
-          className={`flex items-center justify-between gap-4 rounded-2xl px-4 py-2.5 transition-all duration-300 ${
+          className={`flex items-center justify-between gap-2 xl:gap-4 rounded-2xl px-3.5 sm:px-5 py-2.5 transition-all duration-300 ${
             scrolled
               ? "bg-surface/90 backdrop-blur-2xl border border-outline-variant/40 shadow-lg shadow-black/10"
               : "bg-surface/70 backdrop-blur-xl border border-outline-variant/20 shadow-glass"
@@ -128,23 +100,23 @@ export default function Header() {
                 className="rounded-lg relative z-10 group-hover:scale-105 transition-transform duration-300"
               />
             </div>
-            <div className="hidden sm:flex flex-col">
+            <div className="hidden sm:flex flex-col min-w-0">
               <div className="flex items-center gap-2">
                 <span className="font-syne text-title-md text-on-surface whitespace-nowrap">
                   {SITE_NAME}
                 </span>
-                <span className="font-mono text-[10px] tracking-widest text-primary bg-primary/10 border border-primary/20 rounded-full px-2 py-0.5 animate-border-pulse">
+                <span className="hidden 2xl:inline-flex font-mono text-[10px] tracking-widest text-primary bg-primary/10 border border-primary/20 rounded-full px-2 py-0.5 whitespace-nowrap animate-border-pulse">
                   {SITE_EST}
                 </span>
               </div>
-              <span className="font-mono text-label-tech text-on-surface-variant tracking-widest uppercase">
+              <span className="hidden xl:block font-mono text-label-tech text-on-surface-variant tracking-widest uppercase whitespace-nowrap truncate">
                 {SITE_TAGLINE}
               </span>
             </div>
           </Link>
 
           {/* ── Center: Nav Links (desktop) ── */}
-          <ul className="hidden lg:flex items-center gap-1">
+          <ul className="hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0">
             {NAV_LINKS.map((link, i) => {
               const isExternalSite =
                 link.label === "Shop" ||
@@ -154,6 +126,7 @@ export default function Header() {
               return (
                 <motion.li
                   key={link.href}
+                  className="shrink-0"
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.05 * i + 0.2, duration: 0.4 }}
@@ -161,11 +134,15 @@ export default function Header() {
                   {isExternalSite ? (
                     <a
                       href={link.href}
-                      className="relative inline-flex items-center gap-1 px-2.5 xl:px-3 py-2 text-body-md transition-all duration-200 rounded-lg group text-on-surface-variant hover:text-primary hover:bg-surface-container-high/50 whitespace-nowrap shrink-0"
-                      title="Visit Aqua PC Parts Storefront"
+                      className="relative inline-flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3 py-2 text-body-md font-medium transition-all duration-200 rounded-lg group text-on-surface-variant hover:text-primary hover:bg-surface-container-high/50"
+                      title={
+                        link.label === "3D Builder"
+                          ? "Visit Interactive 3D PC Builder Studio"
+                          : "Visit Aqua PC Parts Storefront"
+                      }
                     >
                       <span>{link.label}</span>
-                      <span className="material-symbols-outlined text-[14px] text-primary/75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+                      <span className="material-symbols-outlined text-[14px] shrink-0 text-primary/75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
                         open_in_new
                       </span>
                       <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-0 bg-primary rounded-full group-hover:w-4/5 transition-all duration-300" />
@@ -173,7 +150,7 @@ export default function Header() {
                   ) : (
                     <Link
                       href={link.href}
-                      className={`relative px-2.5 xl:px-3 py-2 text-body-md transition-all duration-200 rounded-lg group whitespace-nowrap shrink-0 ${
+                      className={`relative inline-flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3 py-2 text-body-md font-medium transition-all duration-200 rounded-lg group ${
                         isActive
                           ? "text-primary font-semibold"
                           : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50"
@@ -198,10 +175,11 @@ export default function Header() {
           </ul>
 
           {/* ── Right: Actions ── */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <ThemeToggle />
 
             <motion.div
+              className="hidden sm:block lg:hidden xl:block shrink-0"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.5, duration: 0.3 }}
@@ -210,7 +188,7 @@ export default function Header() {
                 variant="primary"
                 size="sm"
                 href="/contact"
-                className="hidden md:inline-flex relative overflow-hidden group"
+                className="relative overflow-hidden group"
               >
                 <span className="relative z-10">Book Consultation</span>
                 <span className="absolute inset-0 animate-shimmer opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -307,48 +285,15 @@ export default function Header() {
                         <span>Track Repair Ticket</span>
                       </Link>
 
-                      <Link
-                        href="/studio-3d"
-                        role="menuitem"
-                        onClick={() => setUserMenuOpen(false)}
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-body-md text-on-surface hover:bg-primary/10 hover:text-primary transition-colors"
-                      >
-                        <span className="material-symbols-outlined text-[18px]">
-                          view_in_ar
-                        </span>
-                        <span>3D PC Rig Studio</span>
-                      </Link>
-
-                      <Link
-                        href="/web-development"
-                        role="menuitem"
-                        onClick={() => setUserMenuOpen(false)}
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-body-md text-on-surface hover:bg-primary/10 hover:text-primary transition-colors"
-                      >
-                        <span className="material-symbols-outlined text-[18px]">
-                          language
-                        </span>
-                        <span>Web Development Studio</span>
-                      </Link>
-
-                      <Link
-                        href="/ai-lab"
-                        role="menuitem"
-                        onClick={() => setUserMenuOpen(false)}
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-body-md text-on-surface hover:bg-primary/10 hover:text-primary transition-colors"
-                      >
-                        <span className="material-symbols-outlined text-[18px]">
-                          auto_awesome
-                        </span>
-                        <span>Aqua AI Lab</span>
-                      </Link>
-
                       <div className="my-1.5 h-px bg-outline-variant/25" />
 
                       <button
                         type="button"
                         role="menuitem"
-                        onClick={() => void handleUnifiedSignOut()}
+                        onClick={() => {
+                          setUserMenuOpen(false);
+                          signOut({ callbackUrl: "/" });
+                        }}
                         className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-body-md text-error hover:bg-error-container/25 transition-colors cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[18px]">
@@ -422,7 +367,9 @@ export default function Header() {
                           onClick={() => setMobileOpen(false)}
                         >
                           <span>
-                            {link.label === "Shop"
+                            {link.label === "3D Builder"
+                              ? "3D Builder (3D Studio)"
+                              : link.label === "Shop"
                               ? "Shop (Aqua PC Parts)"
                               : link.label}
                           </span>
@@ -469,7 +416,10 @@ export default function Header() {
                     </Link>
                     <button
                       type="button"
-                      onClick={() => void handleUnifiedSignOut()}
+                      onClick={() => {
+                        setMobileOpen(false);
+                        signOut({ callbackUrl: "/" });
+                      }}
                       className="px-4 py-2.5 rounded-lg bg-error-container/20 border border-error/30 text-on-error-container font-jakarta font-semibold text-body-sm flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <span className="material-symbols-outlined text-[18px]">

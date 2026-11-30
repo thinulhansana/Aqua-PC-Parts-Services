@@ -3,12 +3,14 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { getD1Database } from "@/lib/cf-env";
 
+export type AuthProviderKind = "credentials" | "google" | "facebook" | "firebase";
+
 export interface StoredUser {
   id: string;
   name: string;
   email: string;
   passwordHash?: string;
-  provider: "credentials" | "google";
+  provider: AuthProviderKind;
   image?: string;
   phone?: string;
   rigSpecs?: string;
@@ -20,7 +22,7 @@ export interface PublicUserProfile {
   id: string;
   name: string;
   email: string;
-  provider: "credentials" | "google";
+  provider: AuthProviderKind;
   image?: string;
   phone?: string;
   rigSpecs?: string;
@@ -91,13 +93,20 @@ function toAdminUserRecord(user: StoredUser): AdminUserRecord {
   };
 }
 
+function parseProviderKind(raw?: string | null): AuthProviderKind {
+  if (raw === "google" || raw === "facebook" || raw === "firebase") {
+    return raw;
+  }
+  return "credentials";
+}
+
 function d1RowToStoredUser(row: D1UserRow): StoredUser {
   return {
     id: row.id,
     name: row.name,
     email: row.email,
     passwordHash: row.password_hash ?? undefined,
-    provider: row.provider === "google" ? "google" : "credentials",
+    provider: parseProviderKind(row.provider),
     image: row.image ?? undefined,
     phone: row.phone ?? undefined,
     rigSpecs: row.rig_specs ?? undefined,
@@ -313,7 +322,7 @@ export async function upsertOAuthProfile({
   email: string;
   name?: string | null;
   image?: string | null;
-  provider: "google";
+  provider: "google" | "facebook" | "firebase";
 }): Promise<PublicUserProfile> {
   const normalizedEmail = normalizeEmail(email);
   const now = new Date().toISOString();
@@ -555,7 +564,7 @@ export async function listAllUsers(): Promise<AdminUsersListResult> {
       id: row.id,
       name: row.name,
       email: row.email,
-      provider: row.provider === "google" ? "google" : "credentials",
+      provider: parseProviderKind(row.provider),
       image: row.image ?? undefined,
       phone: row.phone ?? undefined,
       rigSpecs: row.rig_specs ?? undefined,

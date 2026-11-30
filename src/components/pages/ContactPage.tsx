@@ -18,6 +18,10 @@ import {
   SITE_FACEBOOK_HANDLE,
   SITE_INSTAGRAM_URL,
   SITE_INSTAGRAM_HANDLE,
+  SITE_TIKTOK_URL,
+  SITE_TIKTOK_HANDLE,
+  SITE_TELEGRAM_URL,
+  SITE_TELEGRAM_HANDLE,
   SITE_MAPS_URL,
   SITE_HOURS,
   AQUA_PC_PARTS_URL,
@@ -72,8 +76,6 @@ const CATEGORY_LABELS: Record<string, string> = {
   "custom-build": "Custom PC Build Consultation",
   "hardware-purchase": "PC Parts Quote & Sourcing",
   workstation: "Business / Studio Workstation Support",
-  "web-business": "Business Website / E-Commerce Development",
-  "web-personal": "Personal Website / Portfolio Development",
 };
 
 const URGENCY_LABELS: Record<
@@ -116,15 +118,6 @@ export default function ContactPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [ticketId, setTicketId] = useState<string>("");
   const [copied, setCopied] = useState(false);
-
-  // Pre-select service category if linked via ?service=...
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const svc = new URLSearchParams(window.location.search).get("service");
-    if (svc && svc in CATEGORY_LABELS) {
-      setFormData((prev) => ({ ...prev, category: svc }));
-    }
-  }, []);
 
   // Auto-fill empty client fields from active Auth.js session & saved account blueprint
   useEffect(() => {
@@ -736,12 +729,6 @@ export default function ContactPage() {
                             <option value="workstation">
                               Business / Studio Workstation Support
                             </option>
-                            <option value="web-business">
-                              Business Website / E-Commerce Development
-                            </option>
-                            <option value="web-personal">
-                              Personal Website / Portfolio Development
-                            </option>
                           </select>
                           <span className="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[18px]">
                             tune
@@ -1196,6 +1183,24 @@ export default function ContactPage() {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-bright text-[#E1306C] font-mono text-label-tech border border-outline-variant/20 transition-colors"
               >
                 <span>Instagram</span>
+                <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+              </a>
+              <a
+                href={SITE_TELEGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-bright text-[#229ED9] font-mono text-label-tech border border-outline-variant/20 transition-colors"
+              >
+                <span>Telegram</span>
+                <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+              </a>
+              <a
+                href={SITE_TIKTOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-bright text-[#EE1D52] font-mono text-label-tech border border-outline-variant/20 transition-colors"
+              >
+                <span>TikTok</span>
                 <span className="material-symbols-outlined text-[14px]">open_in_new</span>
               </a>
             </div>

@@ -35,6 +35,10 @@
     ".next/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "aqua-it-solutions",
+    "aqua-pc-parts",
+    "redirect-portal",
+    "countdown"
   ]
 }

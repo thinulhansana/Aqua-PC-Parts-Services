@@ -408,8 +408,8 @@ function generateRoseReply(rawQuery: string): Omit<ChatMessage, "id" | "role" | 
         symptomsTip +
         "**Workshop Service Rates (Embilipitiya Lab):**\n" +
         "• **Hardware Diagnostics & Bench Test:** **Rs. 1,500** *(waived when you proceed with repair)*\n" +
-        "• **Deep Thermal & Cooling Service (Repaste + Cleaning):** **Rs. 3,500**\n" +
-        "• **Custom Rig Assembly & 24h Stress Test:** **Rs. 6,500**\n" +
+        "• **Deep Thermal & Cooling Service (Repaste + Cleaning):** **Rs. 2,500**\n" +
+        "• **Custom Rig Assembly & 24h Stress Test:** **From Rs. 8,500**\n" +
         "• **Board-Level Micro-Soldering Repair:** Starting from **Rs. 4,500**\n" +
         "• **Single Component Fitting (Shop Add-on):** **Rs. 1,500**",
       actions: [
@@ -484,7 +484,7 @@ function generateRoseReply(rawQuery: string): Omit<ChatMessage, "id" | "role" | 
         external: true,
         variant: "whatsapp",
       },
-      { label: "Browse All 358+ Parts", href: AQUA_PC_PARTS_URL, external: true, variant: "primary" },
+      { label: `Browse All ${TOTAL_SHOP_ITEMS}+ Parts`, href: AQUA_PC_PARTS_URL, external: true, variant: "primary" },
     ],
   };
 }
