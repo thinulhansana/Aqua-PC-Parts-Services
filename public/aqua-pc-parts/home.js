@@ -52,7 +52,7 @@
   function applyTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
     if (themeIcon) themeIcon.textContent = t === "dark" ? "light_mode" : "dark_mode";
-    try { localStorage.setItem("aqua-parts-theme", t); } catch (_) {}
+    try { localStorage.setItem("aqua-parts-theme", t); } catch (_) { }
   }
   try {
     const saved = localStorage.getItem("aqua-parts-theme");
@@ -60,7 +60,7 @@
       document.documentElement.setAttribute("data-theme", saved);
       if (themeIcon) themeIcon.textContent = saved === "dark" ? "light_mode" : "dark_mode";
     }
-  } catch (_) {}
+  } catch (_) { }
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme") || "dark";
@@ -126,7 +126,7 @@
       const badge = $("#quote-count-badge");
       if (badge) badge.textContent = String(total);
     }
-  } catch (_) {}
+  } catch (_) { }
 
   // ── Build Flat Search Index for Instant Autocomplete ────────────────────────
   const flatCatalog = [];

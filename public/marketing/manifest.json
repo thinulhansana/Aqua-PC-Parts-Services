@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "brand": "Aqua PC Solutions",
+  "updatedAt": "2026-11-19",
+  "publicBaseUrl": "https://aquapcsolutions.yyth.workers.dev/marketing",
+  "catalogFeedUrl": "https://aquapcsolutions.yyth.workers.dev/api/meta/catalog",
+  "whatsapp": "https://wa.me/94788194535",
+  "assets": {
+    "ecosystemLaunchFeed": {
+      "path": "ecosystem-launch-1x1.jpg",
+      "type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "use": "Facebook feed, Instagram feed, pinned launch post"
+    },
+    "ecosystemLaunchPortrait": {
+      "path": "ecosystem-launch-4x5.jpg",
+      "type": "image/jpeg",
+      "width": 896,
+      "height": 1200,
+      "use": "Instagram 4:5 feed post, Facebook portrait post"
+    },
+    "ecosystemReel": {
+      "path": "ecosystem-reel-9x16.mp4",
+      "type": "video/mp4",
+      "width": 720,
+      "height": 1280,
+      "durationSeconds": 24,
+      "use": "Instagram Reels, Facebook Reels, Stories, WhatsApp Status, YouTube Shorts"
+    },
+    "ecosystemAd": {
+      "path": "ecosystem-ad-16x9.mp4",
+      "type": "video/mp4",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 24,
+      "use": "Facebook feed video, YouTube pre-roll, website hero"
+    },
+    "ecosystemReelPoster": {
+      "path": "ecosystem-reel-poster.jpg",
+      "type": "image/jpeg",
+      "width": 720,
+      "height": 1280,
+      "use": "Reel cover, video thumbnail"
+    },
+    "brandYoutubeBanner": {
+      "path": "brand/youtube-banner-2560x1440.jpg",
+      "type": "image/jpeg",
+      "width": 2560,
+      "height": 1440,
+      "use": "YouTube channel banner (desktop fallback)"
+    },
+    "brandYoutubeBannerPc": {
+      "path": "brand/youtube-banner-pc-2560x423.png",
+      "type": "image/png",
+      "width": 2560,
+      "height": 423,
+      "use": "YouTube channel banner - TV/desktop safe area"
+    },
+    "brandYoutubeBannerMobile": {
+      "path": "brand/youtube-banner-mobile-1546x423.png",
+      "type": "image/png",
+      "width": 1546,
+      "height": 423,
+      "use": "YouTube channel banner - mobile safe area"
+    },
+    "brandWideBanner": {
+      "path": "brand/wide-banner-1024x571.jpg",
+      "type": "image/jpeg",
+      "width": 1024,
+      "height": 571,
+      "use": "Facebook cover, LinkedIn banner, website hero"
+    },
+    "watermarkHorizontal": {
+      "path": "brand/watermark-horizontal-600x180.png",
+      "type": "image/png",
+      "width": 600,
+      "height": 180,
+      "use": "Video corner watermark, thumbnail badge"
+    },
+    "watermarkBadge800": {
+      "path": "brand/watermark-badge-800x800.png",
+      "type": "image/png",
+      "width": 800,
+      "height": 800,
+      "use": "Square watermark on a solid background"
+    },
+    "watermarkTransparent800": {
+      "path": "brand/watermark-transparent-800x800.png",
+      "type": "image/png",
+      "width": 800,
+      "height": 800,
+      "use": "Transparent square watermark / avatar overlay"
+    },
+    "watermarkBadge150": {
+      "path": "brand/watermark-badge-150x150.png",
+      "type": "image/png",
+      "width": 150,
+      "height": 150,
+      "use": "Profile picture / small badge"
+    },
+    "watermarkTransparent150": {
+      "path": "brand/watermark-transparent-150x150.png",
+      "type": "image/png",
+      "width": 150,
+      "height": 150,
+      "use": "Small transparent watermark"
+    },
+    "drop01UsedGpuFeed": {
+      "path": "drops/drop-01-used-gpu-1x1.png",
+      "type": "image/png",
+      "width": 1080,
+      "height": 1080,
+      "use": "Weekly used GPU drop - feed"
+    },
+    "drop01UsedGpuStory": {
+      "path": "drops/drop-01-used-gpu-9x16.png",
+      "type": "image/png",
+      "width": 1080,
+      "height": 1920,
+      "use": "Weekly used GPU drop - Stories / WhatsApp Status"
+    },
+    "drop02MonitorFeed": {
+      "path": "drops/drop-02-monitor-1x1.png",
+      "type": "image/png",
+      "width": 1080,
+      "height": 1080,
+      "use": "Brand-new monitor feature - feed"
+    },
+    "drop02MonitorStory": {
+      "path": "drops/drop-02-monitor-9x16.png",
+      "type": "image/png",
+      "width": 1080,
+      "height": 1920,
+      "use": "Brand-new monitor feature - Stories"
+    },
+    "drop03GamingCpuFeed": {
+      "path": "drops/drop-03-gaming-cpu-1x1.png",
+      "type": "image/png",
+      "width": 1080,
+      "height": 1080,
+      "use": "Gaming CPU feature - feed"
+    },
+    "drop03GamingCpuStory": {
+      "path": "drops/drop-03-gaming-cpu-9x16.png",
+      "type": "image/png",
+      "width": 1080,
+      "height": 1920,
+      "use": "Gaming CPU feature - Stories"
+    },
+    "drop04CustomBundleFeed": {
+      "path": "drops/drop-04-custom-bundle-1x1.png",
+      "type": "image/png",
+      "width": 1080,
+      "height": 1080,
+      "use": "Custom bundle / upgrade kit feature - feed"
+    },
+    "drop04CustomBundleStory": {
+      "path": "drops/drop-04-custom-bundle-9x16.png",
+      "type": "image/png",
+      "width": 1080,
+      "height": 1920,
+      "use": "Custom bundle / upgrade kit feature - Stories"
+    }
+  },
+  "campaigns": [
+    {
+      "id": "ecosystem",
+      "name": "All 3 Websites Ecosystem Launch",
+      "image": "ecosystem-launch-1x1.jpg",
+      "portrait": "ecosystem-launch-4x5.jpg",
+      "video": "ecosystem-reel-9x16.mp4",
+      "link": "https://aquapcsolutions.yyth.workers.dev"
+    },
+    {
+      "id": "product-promo",
+      "name": "24s Product + Logo Promo",
+      "image": "ecosystem-launch-1x1.jpg",
+      "video": "ecosystem-reel-9x16.mp4",
+      "link": "https://aquapcparts.pages.dev"
+    },
+    {
+      "id": "gpu-drop",
+      "name": "Weekly Grade-A Used GPU Drop",
+      "image": "drops/drop-01-used-gpu-1x1.png",
+      "portrait": "drops/drop-01-used-gpu-9x16.png",
+      "link": "https://aquapcparts.pages.dev/used-parts.html?category=vga-cards"
+    },
+    {
+      "id": "3d-studio",
+      "name": "3D PC Builder Studio Challenge",
+      "image": "ecosystem-launch-4x5.jpg",
+      "link": "https://aquapc3dportal.pages.dev"
+    },
+    {
+      "id": "upgrade-kits",
+      "name": "1-Click CPU + Board + RAM Upgrade Kits",
+      "image": "drops/drop-04-custom-bundle-1x1.png",
+      "portrait": "drops/drop-04-custom-bundle-9x16.png",
+      "link": "https://aquapcparts.pages.dev/pc-builder.html#upgrade-combo-kits"
+    },
+    {
+      "id": "brand-new",
+      "name": "Brand New Monitors, CPUs & Peripherals",
+      "image": "drops/drop-02-monitor-1x1.png",
+      "portrait": "drops/drop-02-monitor-9x16.png",
+      "link": "https://aquapcparts.pages.dev/brand-new-parts.html"
+    }
+  ]
+}
