@@ -10,6 +10,10 @@ import Dialog from "@/components/ui/Dialog";
 import ThreeSidedChapter from "@/components/ui/ThreeSidedChapter";
 import ServicesBento from "@/components/ui/ServicesBento";
 import FilmBreakdown from "@/components/ui/FilmBreakdown";
+import About from "@/components/ui/About";
+import DataPipeline from "@/components/ui/DataPipeline";
+import AgentsRail from "@/components/ui/AgentsRail";
+import ProductSpotlight from "@/components/ui/ProductSpotlight";
 
 export default function RootLayout({ children }) {
   const [openDialog, setOpenDialog] = useState(false);
@@ -106,6 +110,18 @@ export default function RootLayout({ children }) {
               {/* Film Breakdown */}
               <FilmBreakdown setMotionEnabled={children.props?.setMotionEnabled} />
 
+              {/* About */}
+              <About setMotionEnabled={children.props?.setMotionEnabled} />
+
+              {/* Data Pipeline */}
+              <DataPipeline setMotionEnabled={children.props?.setMotionEnabled} />
+
+              {/* Agents Rail */}
+              <AgentsRail setMotionEnabled={children.props?.setMotionEnabled} />
+
+              {/* Product Spotlight */}
+              <ProductSpotlight setMotionEnabled={children.props?.setMotionEnabled} />
+
               {/* Dialog for project details */}
               {openDialog && selectedProject && (
                 <Dialog project={selectedProject} onClose={() => setOpenDialog(false)} />
@@ -122,7 +138,7 @@ export default function RootLayout({ children }) {
             {/* Floating Actions */}
           </body>
         </html>
-      </body>
+      </head>
     </html>
   );
 }
