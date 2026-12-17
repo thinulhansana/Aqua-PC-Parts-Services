@@ -1,9 +1,17 @@
+"use client";
+
+import { useState } from "react";
 import "./globals.css";
 import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
 import { MotionProvider } from "@/shared";
+import WorkArchive from "@/components/ui/WorkArchive";
+import Dialog from "@/components/ui/Dialog";
 
 export default function RootLayout({ children }) {
+  const [openDialog, setOpenDialog] = useState(false);
+  const [selectedProject, setSelectedProject] = useState(null);
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -37,9 +45,6 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&display=swap"
           rel="stylesheet"
         />
-
-        {/* No Material Symbols — using Lucide React only */}
-        {/* <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" /> */}
 
         <style>
           /* Prevent FOUC — set fonts immediately */
@@ -90,7 +95,20 @@ export default function RootLayout({ children }) {
             <Header setMotionEnabled={children.props?.setMotionEnabled} />
 
             <main className="flex-1 w-full pt-20">
-              {children}
+              {/* Work Archive Section */}
+              <WorkArchive
+                setMotionEnabled={children.props?.setMotionEnabled}
+                onProjectSelect={setSelectedProject}
+              />
+
+              {/* Dialog for project details */}
+              {openDialog && selectedProject && (
+                <Dialog project={selectedProject} onClose={() => setOpenDialog(false)} />
+              )}
+
+              <main className="mt-8">
+                {children}
+              </main>
             </main>
 
             {/* Footer */}
@@ -100,5 +118,7 @@ export default function RootLayout({ children }) {
             {/* <FloatingActions /> */}
           </body>
         </html>
-      );
+      </head>
+    </html>
+  );
 }
