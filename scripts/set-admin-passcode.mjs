@@ -5,8 +5,8 @@
 //
 // Usage:
 //   node scripts/set-admin-passcode.mjs --current <old-passcode> \
-//     --url https://aquapcsolutions.yyth.workers.dev/api/catalog \
-//     --url https://aquapcparts.pages.dev/api/catalog
+//     --url https://aquapcservices.pages.dev/api/catalog \
+//     --url https://aquapcparts.shop/api/catalog
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";

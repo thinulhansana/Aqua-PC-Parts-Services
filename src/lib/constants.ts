@@ -20,7 +20,7 @@ export const SITE_WHATSAPP_URL = "https://wa.me/message/CYZRQDEHLIRZF1";
 export const SITE_MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Embilipitiya,+Sri+Lanka";
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://aquapcsolutions.pages.dev";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://aquapcservices.pages.dev";
 export const SITE_FACEBOOK_URL =
   process.env.NEXT_PUBLIC_SITE_FACEBOOK_URL ||
   "https://www.facebook.com/aquapcsolutions";
@@ -42,7 +42,7 @@ export const SITE_IKMAN_STORE_URL =
   "https://ikman.lk/en/shops/aquapcsolutions";
 export const AQUA_PC_PARTS_SITE_NAME = "Aqua PC Parts";
 export const AQUA_PC_PARTS_URL =
-  process.env.NEXT_PUBLIC_AQUA_PC_PARTS_URL || "https://aquapcparts.pages.dev";
+  process.env.NEXT_PUBLIC_AQUA_PC_PARTS_URL || "https://aquapcparts.shop";
 export const AQUA_PC_PARTS_CONTACT_URL = `${AQUA_PC_PARTS_URL}/contact.html`;
 export const AQUA_PC_PARTS_USED_URL = `${AQUA_PC_PARTS_URL}/used-parts.html`;
 export const AQUA_PC_PARTS_NEW_URL = `${AQUA_PC_PARTS_URL}/brand-new-parts.html`;

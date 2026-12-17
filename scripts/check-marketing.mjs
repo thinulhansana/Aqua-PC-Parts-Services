@@ -16,7 +16,7 @@ const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 const base =
   process.env.MARKETING_BASE_URL ||
   manifest.publicBaseUrl ||
-  "https://aquapcsolutions.yyth.workers.dev/marketing";
+  "https://aquapcservices.pages.dev/marketing";
 const normalizedBase = base.replace(/\/$/, "");
 const siteBase = normalizedBase.replace(/\/marketing$/, "");
 const feedUrl =
@@ -44,7 +44,7 @@ async function request(url, { method = "GET" } = {}) {
       redirect: "manual",
       signal: controller.signal,
       headers: {
-        "User-Agent": "AquaPC-MarketingCheck/1.0 (+https://aquapcsolutions.yyth.workers.dev)",
+        "User-Agent": "AquaPC-MarketingCheck/1.0 (+https://aquapcservices.pages.dev)",
         Accept: "*/*",
       },
     });

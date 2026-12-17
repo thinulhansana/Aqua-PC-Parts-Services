@@ -2,8 +2,8 @@
   "version": 1,
   "brand": "Aqua PC Solutions",
   "updatedAt": "2026-11-19",
-  "publicBaseUrl": "https://aquapcsolutions.yyth.workers.dev/marketing",
-  "catalogFeedUrl": "https://aquapcsolutions.yyth.workers.dev/api/meta/catalog",
+  "publicBaseUrl": "https://aquapcservices.pages.dev/marketing",
+  "catalogFeedUrl": "https://aquapcservices.pages.dev/api/meta/catalog",
   "whatsapp": "https://wa.me/94788194535",
   "assets": {
     "ecosystemLaunchFeed": {
@@ -170,21 +170,21 @@
       "image": "ecosystem-launch-1x1.jpg",
       "portrait": "ecosystem-launch-4x5.jpg",
       "video": "ecosystem-reel-9x16.mp4",
-      "link": "https://aquapcsolutions.yyth.workers.dev"
+      "link": "https://aquapcservices.pages.dev"
     },
     {
       "id": "product-promo",
       "name": "24s Product + Logo Promo",
       "image": "ecosystem-launch-1x1.jpg",
       "video": "ecosystem-reel-9x16.mp4",
-      "link": "https://aquapcparts.pages.dev"
+      "link": "https://aquapcparts.shop"
     },
     {
       "id": "gpu-drop",
       "name": "Weekly Grade-A Used GPU Drop",
       "image": "drops/drop-01-used-gpu-1x1.png",
       "portrait": "drops/drop-01-used-gpu-9x16.png",
-      "link": "https://aquapcparts.pages.dev/used-parts.html?category=vga-cards"
+      "link": "https://aquapcparts.shop/used-parts.html?category=vga-cards"
     },
     {
       "id": "3d-studio",
@@ -197,14 +197,14 @@
       "name": "1-Click CPU + Board + RAM Upgrade Kits",
       "image": "drops/drop-04-custom-bundle-1x1.png",
       "portrait": "drops/drop-04-custom-bundle-9x16.png",
-      "link": "https://aquapcparts.pages.dev/pc-builder.html#upgrade-combo-kits"
+      "link": "https://aquapcparts.shop/pc-builder.html#upgrade-combo-kits"
     },
     {
       "id": "brand-new",
       "name": "Brand New Monitors, CPUs & Peripherals",
       "image": "drops/drop-02-monitor-1x1.png",
       "portrait": "drops/drop-02-monitor-9x16.png",
-      "link": "https://aquapcparts.pages.dev/brand-new-parts.html"
+      "link": "https://aquapcparts.shop/brand-new-parts.html"
     }
   ]
 }
