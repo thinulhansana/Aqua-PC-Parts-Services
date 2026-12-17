@@ -7,6 +7,9 @@ import Footer from "@/components/ui/Footer";
 import { MotionProvider } from "@/shared";
 import WorkArchive from "@/components/ui/WorkArchive";
 import Dialog from "@/components/ui/Dialog";
+import ThreeSidedChapter from "@/components/ui/ThreeSidedChapter";
+import ServicesBento from "@/components/ui/ServicesBento";
+import FilmBreakdown from "@/components/ui/FilmBreakdown";
 
 export default function RootLayout({ children }) {
   const [openDialog, setOpenDialog] = useState(false);
@@ -46,20 +49,13 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
 
-        <style>
-          /* Prevent FOUC — set fonts immediately */
+        <style jsx>{`
           html {
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
           }
 
-          /* Graceful font-size-adjust fallback */
-          h1,
-          h2,
-          h3,
-          h4,
-          h5,
-          h6 {
+          h1, h2, h3, h4, h5, h6 {
             font-family: "Archivo", "Syne", "Segoe UI", system-ui, sans-serif;
           }
 
@@ -70,7 +66,7 @@ export default function RootLayout({ children }) {
           .italic {
             font-style: italic;
           }
-        </style>
+        `}</style>
       </head>
 
       <body className="min-h-screen bg-[var(--page-bg)] text-[var(--ink)] antialiased">
@@ -101,6 +97,15 @@ export default function RootLayout({ children }) {
                 onProjectSelect={setSelectedProject}
               />
 
+              {/* Three-Sided Chapter */}
+              <ThreeSidedChapter setMotionEnabled={children.props?.setMotionEnabled} />
+
+              {/* Services Bento */}
+              <ServicesBento setMotionEnabled={children.props?.setMotionEnabled} />
+
+              {/* Film Breakdown */}
+              <FilmBreakdown setMotionEnabled={children.props?.setMotionEnabled} />
+
               {/* Dialog for project details */}
               {openDialog && selectedProject && (
                 <Dialog project={selectedProject} onClose={() => setOpenDialog(false)} />
@@ -115,10 +120,9 @@ export default function RootLayout({ children }) {
             <Footer />
 
             {/* Floating Actions */}
-            {/* <FloatingActions /> */}
           </body>
         </html>
-      </head>
+      </body>
     </html>
   );
 }

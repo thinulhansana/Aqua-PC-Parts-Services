@@ -244,3 +244,290 @@ body { overflow-x: hidden; }
   33% { transform: translate(40px, -20px); }
   66% { transform: translate(-20px, 30px); }
 }
+
+/* ==========================================================================
+   PHASE 3 COMPONENT STYLES
+   ========================================================================== */
+
+/* ── Three-Sided Chapter ────────────────────────────────────────────────── */
+.three-sided-chapter {
+  --chapter-height: 300vh;
+}
+
+.three-sided-chapter .sticky-stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  z-index: 10;
+}
+
+.three-sided-chapter .chapter-copy {
+  transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.three-sided-chapter .chapter-tabs {
+  position: fixed;
+  bottom: 8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+
+.three-sided-chapter .chapter-tab {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.three-sided-chapter .progress-bar-chapter {
+  width: 16rem;
+  height: 0.25rem;
+  border-radius: 9999px;
+  background: var(--line)/30;
+  overflow: hidden;
+}
+
+.three-sided-chapter .progress-fill-chapter {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Services Bento ─────────────────────────────────────────────────────── */
+.services-bento {
+  display: grid;
+  gap: 1rem;
+  grid-template-areas:
+    "data data design design design design design design design design design design"
+    "data data design design design design design design design design design design"
+    "product product product product devops devops devops devops writing writing writing writing"
+    "product product product product devops devops devops devops writing writing writing writing"
+    "consulting consulting consulting consulting consulting consulting consulting consulting consulting consulting consulting consulting";
+}
+
+@media (max-width: 1024px) {
+  .services-bento {
+    grid-template-areas:
+      "data data design design"
+      "data data design design"
+      "product product devops devops"
+      "product product devops devops"
+      "writing writing consulting consulting";
+  }
+}
+
+@media (max-width: 640px) {
+  .services-bento {
+    grid-template-areas:
+      "data"
+      "design"
+      "product"
+      "devops"
+      "writing"
+      "consulting";
+  }
+}
+
+.service-card {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card:hover {
+  transform: translateY(-0.5rem);
+  box-shadow: 0 1.25rem 3.75rem rgba(0, 0, 0, 0.3);
+}
+
+.service-card .spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.service-card:hover .spotlight {
+  opacity: 1;
+}
+
+.service-card .preview-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.05;
+  transition: opacity 0.7s;
+}
+
+.service-card:hover .preview-image {
+  opacity: 0.1;
+}
+
+.service-card .card-content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.service-card .icon-wrapper {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-card .cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.service-card .cta-link:hover span:last-child {
+  transform: translateX(0.25rem);
+}
+
+/* ── Film Breakdown ─────────────────────────────────────────────────────── */
+.film-breakdown {
+  position: relative;
+}
+
+.film-breakdown .slider-container {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+.film-breakdown .frame-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.film-breakdown .first-frame {
+  overflow: hidden;
+}
+
+.film-breakdown .divider-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  pointer-events: none;
+}
+
+.film-breakdown .divider-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.film-breakdown .divider-handle-inner {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.film-breakdown .position-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.film-breakdown .keyboard-hint kbd {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-family: inherit;
+  font-size: 0.75rem;
+}
+
+.film-breakdown .caption {
+  font-style: italic;
+}
+
+/* ── Focus States for Film Breakdown ───────────────────────────────────── */
+.film-breakdown .slider-container:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+/* ── Reduced Motion for Phase 3 ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .three-sided-chapter .chapter-copy,
+  .three-sided-chapter .chapter-tab,
+  .services-bento .service-card,
+  .film-breakdown .divider-line,
+  .film-breakdown .divider-handle {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .film-breakdown .divider-handle {
+    opacity: 1;
+  }
+}
+
+/* ── Keyboard Navigation ───────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 0.25rem;
+  border-radius: 9999px;
+  background: var(--line)/30;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: linear-gradient(100deg, var(--coral), var(--lilac));
+  box-shadow: 0 0.25rem 1.25rem rgba(255, 122, 89, 0.8);
+  margin-top: -0.625rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 0.25rem;
+  border-radius: 9999px;
+  background: var(--line)/30;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: linear-gradient(100deg, var(--coral), var(--lilac));
+  border: none;
+  box-shadow: 0 0.25rem 1.25rem rgba(255, 122, 89, 0.8);
+  cursor: pointer;
+}
