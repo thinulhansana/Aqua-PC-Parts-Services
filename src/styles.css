@@ -81,7 +81,12 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
-  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 body {
@@ -123,25 +128,26 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+  .reveal-on-scroll { opacity: 1; transform: none; }
 }
 
 /* ── Aurora Background ──────────────────────────────────────────────────── */
-.aurora-bg {
+.aurora {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   background:
     radial-gradient(ellipse 80% 50% at 20% 20%, rgba(255, 122, 89, 0.15) 0%, transparent 50%),
     radial-gradient(ellipse 70% 40% at 80% 80%, rgba(185, 163, 255, 0.12) 0%, transparent 50%),
     radial-gradient(ellipse 60% 30% at 10% 90%, rgba(255, 187, 138, 0.1) 0%, transparent 50%);
-  animation: aurora-drift 20s ease-in-out infinite;
+  animation: aurora-rotate 25s ease-in-out infinite;
 }
 
-@keyframes aurora-drift {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -30px) scale(1.05); }
-  66% { translate: translate(-20px, 20px) scale(0.95); }
+@keyframes aurora-rotate {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(40px, -20px); }
+  66% { transform: translate(-20px, 30px); }
 }
 
 /* ── Cursor Glow ─────────────────────────────────────────────────────────── */
@@ -156,6 +162,7 @@ body {
   opacity: 0.4;
   transform: translate(-50%, -50%);
   mix-blend-mode: overlay;
+  transition: opacity 0.3s;
 }
 
 @media (pointer: fine) {
@@ -187,16 +194,12 @@ body {
   outline-offset: 2px;
 }
 
-/* ==========================================================================
-   REUSABLE CLASSES
-   ========================================================================== */
-
-/* ── Reveal Animation (Shared) ───────────────────────────────────────────── */
+/* ── Reveal Animation ───────────────────────────────────────────────────── */
 .reveal-on-scroll {
   opacity: 0;
   transform: translateY(32px);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-on-scroll.visible {
@@ -214,19 +217,11 @@ body {
   }
 }
 
-/* ── Responsive Breakpoints ──────────────────────────────────────────────── */
-@media (min-width: 1100px) { .container { max-width: 1440px; } }
-@media (min-width: 800px) { .container { max-width: 1120px; } }
-@media (min-width: 600px) { .container { max-width: 720px; } }
-@media (min-width: 370px) { .container { max-width: 420px; } }
-
 /* ── No Horizontal Scroll ────────────────────────────────────────────────── */
 html { overflow-x: clip; }
 body { overflow-x: hidden; }
 
-/* ==========================================================================
-   AURORA BACKGROUND
-   ========================================================================== */
+/* ── AURORA BACKGROUND ──────────────────────────────────────────────────── */
 .aurora {
   position: fixed;
   inset: 0;
@@ -243,4 +238,127 @@ body { overflow-x: hidden; }
   0%, 100% { transform: translate(0, 0); }
   33% { transform: translate(40px, -20px); }
   66% { transform: translate(-20px, 30px); }
+}
+
+/* ── KEY PERFECT SCROLLING ANIMATIONS ────────────────────────────────────── */
+
+/* Smooth reveal on scroll with cubic easing */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal-up {
+  animation: reveal-up 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.reveal-fade {
+  animation: reveal-fade 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes reveal-scale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.reveal-scale {
+  animation: reveal-scale 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Staggered children animation */
+.stagger-children > * { opacity: 0; transform: translateY(20px); }
+.stagger-children.visible > * {
+  animation: reveal-stagger 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.stagger-children.visible > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children.visible > *:nth-child(2) { animation-delay: 50ms; }
+.stagger-children.visible > *:nth-child(3) { animation-delay: 100ms; }
+.stagger-children.visible > *:nth-child(4) { animation-delay: 150ms; }
+.stagger-children.visible > *:nth-child(5) { animation-delay: 200ms; }
+.stagger-children.visible > *:nth-child(6) { animation-delay: 250ms; }
+.stagger-children.visible > *:nth-child(7) { animation-delay: 300ms; }
+.stagger-children.visible > *:nth-child(8) { animation-delay: 350ms; }
+
+@keyframes reveal-stagger {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Marquee animations */
+@keyframes marquee-forward {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+@keyframes marquee-reverse {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.marquee-forward {
+  animation: marquee-forward 30s linear infinite;
+}
+.marquee-reverse {
+  animation: marquee-reverse 30s linear infinite;
+}
+
+/* Marquee pause on hover */
+.marquee-wrapper:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+/* Staggered grid entrance */
+@keyframes grid-pop {
+  from { opacity: 0; transform: scale(0.95) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.grid-pop > * { animation: grid-pop 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+/* Card hover lift */
+.card-lift {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-lift:hover {
+  transform: translateY(-8px);
+}
+
+/* Focus-visible enhancement */
+:focus-visible {
+  outline: 2px solid var(--lime) !important;
+  outline-offset: 2px !important;
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up, .reveal-fade, .reveal-scale, .grid-pop > *, .card-lift,
+  .marquee-forward, .marquee-reverse { animation: none !important; }
+  .reveal-up { opacity: 1; transform: none; }
+  .reveal-fade { opacity: 1; }
+  .reveal-scale { transform: scale(1); }
+  .stagger-children > * { opacity: 1; transform: none; }
+}
+
+/* Scrollbar aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track { background: var(--panel-bg); }
+::-webkit-scrollbar-thumb { background: var(--line)/30; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--coral)/50; }
+
+/* Page transition on navigate */
+html[data-page-transition] {
+  overscroll-behavior: contain;
+}
+
+/* Reduced motion safe */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
