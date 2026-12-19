@@ -92,12 +92,12 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
         />
       </head>
-      <body className="bg-surface text-on-surface font-jakarta min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+      <body className="bg-[var(--color-abyss)] text-[var(--color-text)] font-jakarta min-h-screen flex flex-col selection:bg-[var(--color-cyan-soft)] selection:text-[var(--color-cyan)]">
         <ThemeProvider>
           <AuthProvider googleEnabled={isGoogleOAuthConfigured()}>
             <LocalBusinessSchema />
             <Header />
-            <main className="flex-1 w-full pt-20">{children}</main>
+            <main className="flex-1 w-full pt-[calc(var(--header-height)+var(--space-6))]">{children}</main>
             <Footer />
             <FloatingActions />
           </AuthProvider>

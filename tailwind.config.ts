@@ -5,222 +5,155 @@ const config: Config = {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./public/aqua-pc-parts/*.{html,js,css}",
   ],
   darkMode: "class",
   theme: {
     extend: {
       colors: {
+        // LAYER 1: Core Colors (Raw Palettes) - mapped to new design system
+        core: {
+          primary: {
+            50: "rgb(0, 212, 255, <alpha-value>)",
+            100: "rgb(0, 212, 255, <alpha-value>)",
+            200: "rgb(0, 212, 255, <alpha-value>)",
+            300: "rgb(0, 212, 255, <alpha-value>)",
+            400: "rgb(0, 212, 255, <alpha-value>)",
+            500: "rgb(0, 212, 255, <alpha-value>)",
+            600: "rgb(0, 184, 230, <alpha-value>)",
+            700: "rgb(0, 156, 195, <alpha-value>)",
+            800: "rgb(0, 128, 160, <alpha-value>)",
+            900: "rgb(0, 100, 125, <alpha-value>)",
+            1000: "rgb(0, 72, 90, <alpha-value>)",
+          },
+          secondary: {
+            500: "rgb(0, 230, 118, <alpha-value>)",
+            600: "rgb(0, 204, 102, <alpha-value>)",
+          },
+          accent: {
+            500: "rgb(255, 179, 0, <alpha-value>)",
+            600: "rgb(230, 160, 0, <alpha-value>)",
+            700: "rgb(205, 142, 0, <alpha-value>)",
+          },
+          gray: {
+            0: "rgb(255, 255, 255, <alpha-value>)",
+            50: "rgb(244, 246, 250, <alpha-value>)",
+            100: "rgb(238, 242, 247, <alpha-value>)",
+            200: "rgb(222, 230, 240, <alpha-value>)",
+            300: "rgb(203, 213, 225, <alpha-value>)",
+            400: "rgb(148, 163, 184, <alpha-value>)",
+            500: "rgb(100, 116, 139, <alpha-value>)",
+            600: "rgb(71, 85, 105, <alpha-value>)",
+            700: "rgb(51, 65, 85, <alpha-value>)",
+            750: "rgb(41, 52, 72, <alpha-value>)",
+            800: "rgb(30, 41, 59, <alpha-value>)",
+            850: "rgb(24, 30, 54, <alpha-value>)",
+            870: "rgb(24, 24, 41, <alpha-value>)",
+            900: "rgb(15, 23, 42, <alpha-value>)",
+            950: "rgb(2, 6, 23, <alpha-value>)",
+            1000: "rgb(5, 8, 15, <alpha-value>)",
+          },
+        },
+        // LAYER 2: Color System (Semantic) - mapped to new design system
         surface: {
-          DEFAULT: "rgb(var(--color-surface) / <alpha-value>)",
-          dim: "rgb(var(--color-surface-dim) / <alpha-value>)",
-          bright: "rgb(var(--color-surface-bright) / <alpha-value>)",
-          "container-lowest": "rgb(var(--color-surface-container-lowest) / <alpha-value>)",
-          "container-low": "rgb(var(--color-surface-container-low) / <alpha-value>)",
-          container: "rgb(var(--color-surface-container) / <alpha-value>)",
-          "container-high": "rgb(var(--color-surface-container-high) / <alpha-value>)",
-          "container-highest": "rgb(var(--color-surface-container-highest) / <alpha-value>)",
-          variant: "rgb(var(--color-surface-variant) / <alpha-value>)",
-          tint: "rgb(var(--color-surface-tint) / <alpha-value>)",
+          primary: "var(--color-surface)",
+          secondary: "var(--color-deep)",
+          tertiary: "var(--color-deep-elevated)",
+          container: "var(--color-surface)",
+          "container-high": "var(--color-surface-hover)",
         },
-        "on-surface": {
-          DEFAULT: "rgb(var(--color-on-surface) / <alpha-value>)",
-          variant: "rgb(var(--color-on-surface-variant) / <alpha-value>)",
+        border: {
+          DEFAULT: "var(--color-border)",
+          hover: "var(--color-border-strong)",
+          focus: "var(--color-cyan)",
+          error: "var(--color-error)",
+          success: "var(--color-emerald)",
         },
-        "inverse-surface": "rgb(var(--color-inverse-surface) / <alpha-value>)",
-        "inverse-on-surface": "rgb(var(--color-inverse-on-surface) / <alpha-value>)",
-        outline: {
-          DEFAULT: "rgb(var(--color-outline) / <alpha-value>)",
-          variant: "rgb(var(--color-outline-variant) / <alpha-value>)",
+        action: {
+          primary: {
+            DEFAULT: "var(--color-cyan)",
+            hover: "var(--color-cyan-strong)",
+            active: "var(--color-cyan)",
+            disabled: "rgba(0, 212, 255, 0.3)",
+          },
+          secondary: {
+            DEFAULT: "var(--color-surface)",
+            hover: "var(--color-surface-hover)",
+            active: "var(--color-deep)",
+            disabled: "var(--color-border)",
+          },
+          accent: {
+            DEFAULT: "var(--color-amber)",
+            hover: "var(--color-amber-strong)",
+            active: "var(--color-amber)",
+          },
         },
-        primary: {
-          DEFAULT: "rgb(var(--color-primary) / <alpha-value>)",
-          container: "rgb(var(--color-primary-container) / <alpha-value>)",
-          fixed: "rgb(var(--color-primary-fixed) / <alpha-value>)",
-          "fixed-dim": "rgb(var(--color-primary-fixed-dim) / <alpha-value>)",
+        text: {
+          primary: "var(--color-text)",
+          secondary: "var(--color-text-muted)",
+          tertiary: "var(--color-text-dim)",
+          disabled: "var(--color-text-dim)",
+          inverse: "var(--color-text-inverse)",
         },
-        "on-primary": {
-          DEFAULT: "rgb(var(--color-on-primary) / <alpha-value>)",
-          container: "rgb(var(--color-on-primary-container) / <alpha-value>)",
-          fixed: "rgb(var(--color-on-primary-fixed) / <alpha-value>)",
-          "fixed-variant": "rgb(var(--color-on-primary-fixed-variant) / <alpha-value>)",
+        icon: {
+          primary: "var(--color-cyan)",
+          secondary: "var(--color-text-muted)",
         },
-        "inverse-primary": "rgb(var(--color-inverse-primary) / <alpha-value>)",
-        secondary: {
-          DEFAULT: "rgb(var(--color-secondary) / <alpha-value>)",
-          container: "rgb(var(--color-secondary-container) / <alpha-value>)",
-          fixed: "rgb(var(--color-secondary-fixed) / <alpha-value>)",
-          "fixed-dim": "rgb(var(--color-secondary-fixed-dim) / <alpha-value>)",
-        },
-        "on-secondary": {
-          DEFAULT: "rgb(var(--color-on-secondary) / <alpha-value>)",
-          container: "rgb(var(--color-on-secondary-container) / <alpha-value>)",
-          fixed: "rgb(var(--color-on-secondary-fixed) / <alpha-value>)",
-          "fixed-variant": "rgb(var(--color-on-secondary-fixed-variant) / <alpha-value>)",
-        },
-        tertiary: {
-          DEFAULT: "rgb(var(--color-tertiary) / <alpha-value>)",
-          container: "rgb(var(--color-tertiary-container) / <alpha-value>)",
-          fixed: "rgb(var(--color-tertiary-fixed) / <alpha-value>)",
-          "fixed-dim": "rgb(var(--color-tertiary-fixed-dim) / <alpha-value>)",
-        },
-        "on-tertiary": {
-          DEFAULT: "rgb(var(--color-on-tertiary) / <alpha-value>)",
-          container: "rgb(var(--color-on-tertiary-container) / <alpha-value>)",
-          fixed: "rgb(var(--color-on-tertiary-fixed) / <alpha-value>)",
-          "fixed-variant": "rgb(var(--color-on-tertiary-fixed-variant) / <alpha-value>)",
-        },
-        error: {
-          DEFAULT: "rgb(var(--color-error) / <alpha-value>)",
-          container: "rgb(var(--color-error-container) / <alpha-value>)",
-        },
-        "on-error": {
-          DEFAULT: "rgb(var(--color-on-error) / <alpha-value>)",
-          container: "rgb(var(--color-on-error-container) / <alpha-value>)",
-        },
-        background: "rgb(var(--color-background) / <alpha-value>)",
-        "on-background": "rgb(var(--color-on-background) / <alpha-value>)",
+        background: "var(--color-abyss)",
+        "on-background": "var(--color-text)",
       },
       fontFamily: {
-        syne: ["var(--font-syne)", "sans-serif"],
-        jakarta: ["var(--font-jakarta)", "sans-serif"],
-        mono: ["var(--font-jetbrains)", "monospace"],
-      },
-      fontSize: {
-        "display-hero": [
-          "56px",
-          {
-            lineHeight: "64px",
-            letterSpacing: "-0.03em",
-            fontWeight: "800",
-          },
-        ],
-        "display-hero-mobile": [
-          "36px",
-          {
-            lineHeight: "44px",
-            letterSpacing: "-0.02em",
-            fontWeight: "800",
-          },
-        ],
-        "headline-lg": [
-          "40px",
-          {
-            lineHeight: "48px",
-            letterSpacing: "-0.02em",
-            fontWeight: "700",
-          },
-        ],
-        "headline-lg-mobile": [
-          "28px",
-          {
-            lineHeight: "36px",
-            letterSpacing: "-0.01em",
-            fontWeight: "700",
-          },
-        ],
-        "headline-md": [
-          "28px",
-          {
-            lineHeight: "36px",
-            letterSpacing: "-0.01em",
-            fontWeight: "700",
-          },
-        ],
-        "headline-sm": [
-          "22px",
-          {
-            lineHeight: "30px",
-            letterSpacing: "0",
-            fontWeight: "600",
-          },
-        ],
-        "title-md": [
-          "18px",
-          {
-            lineHeight: "26px",
-            letterSpacing: "-0.01em",
-            fontWeight: "600",
-          },
-        ],
-        "body-lg": [
-          "16px",
-          {
-            lineHeight: "26px",
-            letterSpacing: "0",
-            fontWeight: "400",
-          },
-        ],
-        "body-md": [
-          "14px",
-          {
-            lineHeight: "22px",
-            letterSpacing: "0",
-            fontWeight: "400",
-          },
-        ],
-        "body-sm": [
-          "12px",
-          {
-            lineHeight: "18px",
-            letterSpacing: "0.01em",
-            fontWeight: "400",
-          },
-        ],
-        "label-tech": [
-          "12px",
-          {
-            lineHeight: "16px",
-            letterSpacing: "0.05em",
-            fontWeight: "500",
-          },
-        ],
-        "label-badge": [
-          "11px",
-          {
-            lineHeight: "14px",
-            letterSpacing: "0.06em",
-            fontWeight: "700",
-          },
-        ],
-        "telemetry-num": [
-          "14px",
-          {
-            lineHeight: "20px",
-            letterSpacing: "0.02em",
-            fontWeight: "700",
-          },
-        ],
-      },
-      spacing: {
-        gutter: "1.5rem",
-        "gutter-sm": "1rem",
-        "gutter-lg": "2rem",
-        margin: "1.5rem",
-        "margin-md": "2.5rem",
-        "margin-lg": "4rem",
-        "space-xs": "0.25rem",
-        "space-sm": "0.5rem",
-        "space-md": "1rem",
-        "space-lg": "1.5rem",
-        "space-xl": "2.5rem",
-        "space-2xl": "4rem",
-      },
-      borderRadius: {
-        sm: "0.25rem",
-        DEFAULT: "0.5rem",
-        md: "0.75rem",
-        lg: "1rem",
-        xl: "1.5rem",
-        full: "9999px",
+        syne: ["Syne", "sans-serif"],
+        jakarta: ["Plus Jakarta Sans", "sans-serif"],
+        mono: ["JetBrains Mono", "monospace"],
       },
       backgroundImage: {
-        "gradient-primary": "var(--gradient-primary)",
-        "gradient-glow": "var(--gradient-glow)",
+        "gradient-hero-text": "linear-gradient(90deg, var(--color-cyan) 0%, var(--color-emerald) 100%)",
       },
-      boxShadow: {
-        "cyan-glow": "var(--cyan-glow)",
-        "cyan-glow-lg": "var(--cyan-glow-lg)",
-        glass: "var(--glass-shadow)",
+      transitionTimingFunction: {
+        premium: "cubic-bezier(0.22, 1, 0.36, 1)",
+        spring: "cubic-bezier(0.16, 1, 0.3, 1)",
+      },
+      animation: {
+        "orb-drift": "orbDrift 20s ease-in-out infinite",
+        "orb-drift-delay": "orbDrift 25s ease-in-out infinite reverse",
+        "float-slow": "floatSlow 8s ease-in-out infinite",
+        "pulse-ring": "pulseRing 2s infinite",
+        "spin-beam": "spinBeam 4s linear infinite",
+        "wave-dash": "waveDash 2s linear infinite",
+        "scan-line": "scanLine 4.5s ease-in-out infinite",
+        "ticker": "ticker 30s linear infinite",
+      },
+      keyframes: {
+        orbDrift: {
+          "0%, 100%": { transform: "translate(0, 0) rotate(0deg)" },
+          "33%": { transform: "translate(30px, -30px) rotate(120deg)" },
+          "66%": { transform: "translate(-20px, 20px) rotate(240deg)" },
+        },
+        floatSlow: {
+          "0%, 100%": { transform: "translate(0, 0)" },
+          "50%": { transform: "translate(20px, -20px)" },
+        },
+        pulseRing: {
+          "0%": { boxShadow: "0 0 0 0 rgba(0, 230, 118, 0.65)" },
+          "70%": { boxShadow: "0 0 0 7px rgba(0, 230, 118, 0)" },
+          "100%": { boxShadow: "0 0 0 0 rgba(0, 230, 118, 0)" },
+        },
+        spinBeam: {
+          to: { transform: "rotate(360deg)" },
+        },
+        waveDash: {
+          to: { strokeDashoffset: "-240" },
+        },
+        scanLine: {
+          "0%": { top: "-4%", opacity: "0" },
+          "12%": { opacity: "0.9" },
+          "88%": { opacity: "0.9" },
+          "100%": { top: "102%", opacity: "0" },
+        },
+        ticker: {
+          to: { transform: "translateX(-50%)" },
+        },
       },
     },
   },

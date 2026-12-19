@@ -12,15 +12,16 @@ import {
 } from "framer-motion";
 
 export const EASE_PREMIUM = [0.22, 1, 0.36, 1] as const;
+export const EASE_SPRING = [0.16, 1, 0.3, 1] as const;
 
 export const fadeUpVariants: Variants = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 0, y: 32 },
   visible: (i: number = 0) => ({
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.55,
-      delay: i * 0.07,
+      duration: 0.65,
+      delay: i * 0.08,
       ease: EASE_PREMIUM,
     },
   }),
@@ -31,7 +32,7 @@ export const fadeInVariants: Variants = {
   visible: (i: number = 0) => ({
     opacity: 1,
     transition: {
-      duration: 0.5,
+      duration: 0.55,
       delay: i * 0.06,
       ease: EASE_PREMIUM,
     },
@@ -39,15 +40,15 @@ export const fadeInVariants: Variants = {
 };
 
 export const scaleInVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.92, y: 16 },
+  hidden: { opacity: 0, scale: 0.94, y: 20 },
   visible: (i: number = 0) => ({
     opacity: 1,
     scale: 1,
     y: 0,
     transition: {
-      duration: 0.55,
-      delay: i * 0.07,
-      ease: EASE_PREMIUM,
+      duration: 0.6,
+      delay: i * 0.08,
+      ease: EASE_SPRING,
     },
   }),
 };
@@ -65,7 +66,7 @@ export function RevealSection({
   id?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-70px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <motion.section
@@ -74,6 +75,13 @@ export function RevealSection({
       initial="hidden"
       animate={inView ? "visible" : "hidden"}
       className={className}
+      variants={{
+        hidden: { opacity: 0 },
+        visible: {
+          opacity: 1,
+          transition: { staggerChildren: 0.07, delayChildren: 0.1 },
+        },
+      }}
     >
       {children}
     </motion.section>
@@ -81,7 +89,7 @@ export function RevealSection({
 }
 
 /**
- * Scroll-triggered container for staggered item reveals inside or outside a RevealSection.
+ * Scroll-triggered container for staggered item reveals.
  */
 export function RevealBlock({
   children,
@@ -123,7 +131,7 @@ export function RevealBlock({
 export function SpotlightCard({
   children,
   className = "",
-  glowColor = "rgb(var(--color-primary) / 0.14)",
+  glowColor = "rgba(0, 212, 255, 0.14)",
 }: {
   children: React.ReactNode;
   className?: string;
@@ -157,14 +165,14 @@ export function SpotlightCard({
 }
 
 /**
- * Premium 3D perspective spring-tilt card with cursor spotlight, optional
- * rotating conic liquid-light border beam, and specular metallic sheen.
+ * Premium 3D perspective spring-tilt card with cursor spotlight,
+ * optional rotating conic liquid-light border beam, and specular metallic sheen.
  */
 export function TiltSpotlightCard({
   children,
   className = "",
   innerClassName = "",
-  glowColor = "rgb(var(--color-primary) / 0.16)",
+  glowColor = "rgba(0, 212, 255, 0.16)",
   maxTilt = 4.5,
   conicBorder = false,
   sheen = false,
@@ -222,17 +230,25 @@ export function TiltSpotlightCard({
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           style={prefersReducedMotion ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
-          className={`group relative overflow-hidden p-[1.5px] bg-outline-variant/25 h-full ${className}`}
+          className={`group relative overflow-hidden p-[1.5px] border border-[var(--color-border)] h-full ${className}`}
         >
           {/* Rotating Conic Liquid-Light Border Layer */}
           <div
             className="pointer-events-none absolute -inset-[120%] animate-spin-beam conic-beam opacity-55 group-hover:opacity-100 transition-opacity duration-500"
             aria-hidden="true"
+            style={{
+              background: "conic-gradient(from 0deg, var(--color-cyan), var(--color-emerald), var(--color-amber), var(--color-cyan))",
+              borderRadius: "inherit",
+            }}
           />
 
           {/* Inner Card Surface */}
           <div
             className={`relative h-full w-full rounded-[inherit] overflow-hidden ${sheen ? "sheen-hover" : ""} ${innerClassName}`}
+            style={{
+              background: "var(--color-surface)",
+              borderRadius: "inherit",
+            }}
           >
             <div
               className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[inherit] z-0"
@@ -253,7 +269,12 @@ export function TiltSpotlightCard({
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        style={prefersReducedMotion ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
+        style={{
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-border)",
+          borderRadius: "var(--radius-xl)",
+          ...(prefersReducedMotion ? {} : { rotateX, rotateY, transformStyle: "preserve-3d" }),
+        }}
         className={`group relative overflow-hidden h-full ${sheen ? "sheen-hover" : ""} ${className}`}
       >
         <div
@@ -371,18 +392,13 @@ export function CircularGauge({
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (clamped / 100) * circumference;
 
-  const stopStart =
-    accent === "secondary"
-      ? "rgb(var(--color-secondary))"
-      : accent === "tertiary"
-      ? "rgb(var(--color-tertiary))"
-      : "rgb(var(--color-primary))";
-  const stopEnd =
-    accent === "secondary"
-      ? "rgb(var(--color-primary))"
-      : accent === "tertiary"
-      ? "rgb(var(--color-secondary))"
-      : "rgb(var(--color-secondary))";
+  const colors = {
+    primary: { start: "var(--color-cyan)", end: "var(--color-emerald)" },
+    secondary: { start: "var(--color-emerald)", end: "var(--color-cyan)" },
+    tertiary: { start: "var(--color-amber)", end: "var(--color-cyan)" },
+  };
+
+  const { start, end } = colors[accent];
 
   return (
     <div className="flex flex-col items-center gap-1.5">
@@ -390,8 +406,8 @@ export function CircularGauge({
         <svg width={size} height={size} className="-rotate-90 overflow-visible">
           <defs>
             <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor={stopStart} />
-              <stop offset="100%" stopColor={stopEnd} />
+              <stop offset="0%" stopColor={start} />
+              <stop offset="100%" stopColor={end} />
             </linearGradient>
           </defs>
           <circle
@@ -399,7 +415,7 @@ export function CircularGauge({
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="rgb(var(--color-outline-variant) / 0.25)"
+            stroke="rgba(255, 255, 255, 0.06)"
             strokeWidth={strokeWidth}
           />
           <motion.circle
@@ -415,17 +431,17 @@ export function CircularGauge({
             animate={{ strokeDashoffset }}
             transition={{ duration: 0.9, ease: EASE_PREMIUM }}
             style={{
-              filter: "drop-shadow(0 0 6px rgb(var(--color-primary) / 0.45))",
+              filter: "drop-shadow(0 0 6px rgba(0, 212, 255, 0.45))",
             }}
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="font-mono text-body-md font-bold text-on-surface leading-none">
+          <span className="font-mono text-body-md font-bold text-[var(--color-text)] leading-none">
             {displayText}
           </span>
         </div>
       </div>
-      <span className="font-mono text-[10px] uppercase tracking-wider text-on-surface-variant text-center">
+      <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-text-muted)] text-center">
         {label}
       </span>
     </div>
@@ -459,7 +475,7 @@ export function CircuitFlowBackdrop({ className = "" }: { className?: string }) 
         <g key={i}>
           <path
             d={d}
-            stroke={i % 2 === 0 ? "rgb(var(--color-primary) / 0.16)" : "rgb(var(--color-secondary) / 0.14)"}
+            stroke={i % 2 === 0 ? "rgba(0, 212, 255, 0.1)" : "rgba(0, 230, 118, 0.08)"}
             strokeWidth="1.25"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -467,7 +483,7 @@ export function CircuitFlowBackdrop({ className = "" }: { className?: string }) 
           {!prefersReducedMotion && (
             <motion.path
               d={d}
-              stroke={i % 2 === 0 ? "rgb(var(--color-primary) / 0.75)" : "rgb(var(--color-secondary) / 0.7)"}
+              stroke={i % 2 === 0 ? "rgba(0, 212, 255, 0.6)" : "rgba(0, 230, 118, 0.5)"}
               strokeWidth="2"
               strokeLinecap="round"
               strokeDasharray="36 220"
@@ -498,15 +514,15 @@ export function CircuitFlowBackdrop({ className = "" }: { className?: string }) 
             cx={cx}
             cy={cy}
             r="4.5"
-            fill="rgb(var(--color-surface-container-lowest))"
-            stroke={idx % 2 === 0 ? "rgb(var(--color-primary) / 0.55)" : "rgb(var(--color-secondary) / 0.55)"}
+            fill="var(--color-deep)"
+            stroke={idx % 2 === 0 ? "rgba(0, 212, 255, 0.4)" : "rgba(0, 230, 118, 0.4)"}
             strokeWidth="1.5"
           />
           <circle
             cx={cx}
             cy={cy}
             r="1.8"
-            fill={idx % 2 === 0 ? "rgb(var(--color-primary))" : "rgb(var(--color-secondary))"}
+            fill={idx % 2 === 0 ? "var(--color-cyan)" : "var(--color-emerald)"}
           />
         </g>
       ))}
@@ -525,19 +541,16 @@ export function LiveOscilloscope({
   className?: string;
 }) {
   const prefersReducedMotion = useReducedMotion();
-  const strokeColor =
-    mode === "secondary"
-      ? "rgb(var(--color-secondary))"
-      : "rgb(var(--color-primary))";
+  const strokeColor = mode === "secondary" ? "var(--color-emerald)" : "var(--color-cyan)";
 
   return (
-    <div className={`relative w-full h-10 overflow-hidden rounded-lg bg-surface-container-lowest/80 border border-outline-variant/15 ${className}`}>
+    <div className={`relative w-full h-10 overflow-hidden rounded-lg bg-[var(--color-deep)]/80 border border-[var(--color-border)] ${className}`}>
       {/* Subtle Horizontal Reference Grid */}
       <div
         className="absolute inset-0 opacity-20 pointer-events-none"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgb(var(--color-outline-variant) / 0.3) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px)",
           backgroundSize: "24px 100%",
         }}
       />

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
-import { WHATSAPP_LINK } from "@/lib/shopData";
+import { SITE_WHATSAPP_URL } from "@/lib/constants";
 import RoseAssistant from "@/components/ui/RoseAssistant";
 
 export default function FloatingActions() {
@@ -29,13 +29,13 @@ export default function FloatingActions() {
     <>
       {/* Top Scroll Progress Indicator */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-tertiary to-secondary origin-left z-[60] pointer-events-none shadow-[0_0_10px_rgba(76,215,246,0.65)]"
+        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[var(--color-cyan)] via-[var(--color-amber)] to-[var(--color-emerald)] origin-left z-[60] pointer-events-none shadow-[0_0_10px_rgba(0,212,255,0.65)]"
         style={{ scaleX }}
         aria-hidden="true"
       />
 
       {/* Floating Bottom-Right Quick Actions */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+      <div className="fixed bottom-[var(--space-6)] right-[var(--space-6)] z-50 flex flex-col items-end gap-3">
         <AnimatePresence>
           {showTop && (
             <motion.button
@@ -47,7 +47,7 @@ export default function FloatingActions() {
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ scale: 1.08, y: -2 }}
               whileTap={{ scale: 0.94 }}
-              className="w-11 h-11 rounded-full bg-surface-container-high/90 backdrop-blur-xl border border-primary/30 text-primary shadow-glass hover:border-primary/60 hover:shadow-cyan-glow flex items-center justify-center transition-colors"
+              className="w-11 h-11 rounded-full bg-[var(--color-surface)]/90 backdrop-blur-xl border border-[var(--color-cyan)]/30 text-[var(--color-cyan)] shadow-[var(--shadow-md)] hover:border-[var(--color-cyan)]/60 hover:shadow-[0_0_10px_rgba(0,212,255,0.65)] flex items-center justify-center transition-colors"
               aria-label="Scroll back to top"
               title="Back to top"
             >
@@ -61,7 +61,7 @@ export default function FloatingActions() {
         <RoseAssistant />
 
         <motion.a
-          href={WHATSAPP_LINK}
+          href={SITE_WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
           initial={{ opacity: 0, scale: 0.8, y: 20 }}
@@ -69,11 +69,11 @@ export default function FloatingActions() {
           transition={{ delay: 0.8, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           whileHover={{ scale: 1.05, y: -2 }}
           whileTap={{ scale: 0.96 }}
-          className="group sheen-hover relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe5a] text-white font-syne text-body-sm font-bold shadow-[0_8px_28px_rgba(37,211,102,0.4)] hover:shadow-[0_12px_34px_rgba(37,211,102,0.55)] transition-all"
+          className="group sheen-hover relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-[var(--color-wa)] hover:bg-[var(--color-wa-hover)] text-white font-syne text-[var(--text-sm)] font-bold shadow-[0_8px_28px_rgba(37,211,102,0.4)] hover:shadow-[0_12px_34px_rgba(37,211,102,0.55)] transition-all"
           aria-label="Chat with Aqua PC Solutions on WhatsApp"
         >
           {/* Ambient Pulse Ring */}
-          <span className="absolute -inset-1 rounded-full border border-[#25D366]/50 animate-pulse-ring pointer-events-none" />
+          <span className="absolute -inset-1 rounded-full border border-[var(--color-wa)]/50 animate-pulse-ring pointer-events-none" />
           <svg
             viewBox="0 0 24 24"
             fill="currentColor"
@@ -88,4 +88,3 @@ export default function FloatingActions() {
     </>
   );
 }
-
