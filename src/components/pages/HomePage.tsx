@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { ScrollTicker } from "@/components/ui/ScrollTicker";
 import Hero from "@/components/ui/Hero";
 import CategoryNavigator from "@/components/ui/CategoryNavigator";
 import FeaturedComponents from "@/components/ui/FeaturedComponents";
@@ -9,6 +8,7 @@ import RigBlueprints from "@/components/ui/RigBlueprints";
 import ServicesPreview from "@/components/ui/ServicesPreview";
 import FounderSpotlight from "@/components/ui/FounderSpotlight";
 import CTABanner from "@/components/ui/CTABanner";
+import { ScrollTicker } from "@/components/ui/ScrollTicker";
 
 export default function HomePage() {
   return (

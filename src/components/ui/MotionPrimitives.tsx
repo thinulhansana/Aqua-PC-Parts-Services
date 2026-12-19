@@ -230,7 +230,7 @@ export function TiltSpotlightCard({
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           style={prefersReducedMotion ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
-          className={`group relative overflow-hidden p-[1.5px] border border-[var(--color-border)] h-full ${className}`}
+          className={`group relative overflow-hidden p-[1.5px] border border-aqua-border h-full ${className}`}
         >
           {/* Rotating Conic Liquid-Light Border Layer */}
           <div

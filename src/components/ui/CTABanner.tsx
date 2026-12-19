@@ -4,8 +4,11 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { CircuitFlowBackdrop, fadeUpVariants, scaleInVariants, MagneticWrap, EASE_PREMIUM } from "@/components/ui/MotionPrimitives";
-import { AQUA_PC_PARTS_URL } from "@/lib/constants";
-import { WHATSAPP_LINK, TOTAL_SHOP_ITEMS } from "@/lib/shopData";
+import {
+  SITE_WHATSAPP_URL,
+  AQUA_PC_PARTS_URL,
+} from "@/lib/constants";
+import { TOTAL_SHOP_ITEMS } from "@/lib/shopData";
 
 const WhatsAppIcon = ({ className = "w-5 h-5 shrink-0" }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -15,15 +18,15 @@ const WhatsAppIcon = ({ className = "w-5 h-5 shrink-0" }: { className?: string }
 
 export default function CTABanner() {
   return (
-    <section className="w-full py-[var(--space-24)] px-[var(--container-gutter)] bg-[var(--color-abyss)] border-t border-[var(--color-border)]">
+    <section className="w-full py-[var(--space-24)] px-[var(--container-gutter)] bg-aqua-abyss border-t border-aqua-border">
       <motion.div
         variants={scaleInVariants}
         custom={0}
-        className="max-w-[1440px] mx-auto text-center flex flex-col items-center gap-[var(--space-4)] py-[var(--space-24)] px-[var(--space-6)] rounded-3xl bg-gradient-to-br from-[var(--color-deep)] via-[var(--color-surface)] to-[var(--color-deep)] border border-[var(--color-cyan)]/30 shadow-[var(--shadow-xl)] relative overflow-hidden"
+        className="max-w-[1440px] mx-auto text-center flex flex-col items-center gap-[var(--space-4)] py-[var(--space-24)] px-[var(--space-6)] rounded-3xl bg-gradient-to-br from-aqua-deep via-aqua-surface to-aqua-deep border border-aqua-cyan/30 shadow-[var(--shadow-xl)] relative overflow-hidden"
       >
         <CircuitFlowBackdrop className="absolute inset-0 w-full h-full opacity-45" />
-        <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-[var(--color-cyan)]/15 rounded-full blur-[100px] animate-orb-drift pointer-events-none" />
-        <div className="absolute -left-20 -top-20 w-80 h-80 bg-[var(--color-emerald)]/15 rounded-full blur-[100px] animate-orb-drift-delay pointer-events-none" />
+        <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-aqua-cyan/15 rounded-full blur-[100px] animate-orb-drift pointer-events-none" />
+        <div className="absolute -left-20 -top-20 w-80 h-80 bg-aqua-emerald/15 rounded-full blur-[100px] animate-orb-drift-delay pointer-events-none" />
         <div
           className="absolute inset-0 opacity-[0.03] pointer-events-none rounded-3xl"
           style={{
@@ -36,7 +39,7 @@ export default function CTABanner() {
         <motion.span
           variants={fadeUpVariants}
           custom={0}
-          className="px-4 py-1.5 rounded-full bg-[var(--color-cyan)]/10 text-[var(--color-cyan)] font-mono text-[var(--text-xs)] uppercase font-bold tracking-wider border border-[var(--color-cyan)]/20 relative z-10"
+          className="px-4 py-1.5 rounded-full bg-aqua-cyan/10 text-aqua-cyan font-mono text-[var(--text-xs)] uppercase font-bold tracking-wider border border-aqua-cyan/20 relative z-10"
         >
           CONNECT WITH AQUA PC SOLUTIONS
         </motion.span>
@@ -44,7 +47,7 @@ export default function CTABanner() {
         <motion.h2
           variants={fadeUpVariants}
           custom={1}
-          className="font-syne text-[clamp(1.75rem,3.1vw,2.55rem)] text-[var(--color-text)] max-w-2xl font-bold relative z-10"
+          className="font-syne text-[clamp(1.75rem,3.1vw,2.55rem)] text-aqua-text max-w-2xl font-bold relative z-10"
         >
           Ready to Build, Upgrade or Fix Your Setup?
         </motion.h2>
@@ -52,7 +55,7 @@ export default function CTABanner() {
         <motion.p
           variants={fadeUpVariants}
           custom={2}
-          className="text-[var(--text-lg)] text-[var(--color-text-muted)] max-w-xl relative z-10"
+          className="text-[var(--text-lg)] text-aqua-text-muted max-w-xl relative z-10"
         >
           Get in touch directly with our team in Embilipitiya for component availability, custom quotation, or technical diagnostic help.
         </motion.p>
@@ -64,10 +67,10 @@ export default function CTABanner() {
         >
           <MagneticWrap>
             <a
-              href={WHATSAPP_LINK}
+              href={SITE_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="sheen-hover px-[var(--space-8)] py-[var(--space-3)] rounded-xl bg-[var(--color-wa)] hover:bg-[var(--color-wa-hover)] text-white font-syne text-[var(--text-lg)] font-bold shadow-[0_10px_24px_rgba(37,211,102,0.35)] hover:shadow-[0_16px_36px_rgba(37,211,102,0.45)] hover:-translate-y-0.5 transition-all duration-300 ease-[var(--ease-premium)] flex items-center gap-2"
+              className="sheen-hover px-[var(--space-8)] py-[var(--space-3)] rounded-xl bg-aqua-wa hover:bg-aqua-wa-hover text-white font-syne text-[var(--text-lg)] font-bold shadow-[0_10px_24px_rgba(37,211,102,0.35)] hover:shadow-[0_16px_36px_rgba(37,211,102,0.45)] hover:-translate-y-0.5 transition-all duration-300 ease-[var(--ease-premium)] flex items-center gap-2"
             >
               <WhatsAppIcon />
               <span>Instant WhatsApp Chat</span>
@@ -77,7 +80,7 @@ export default function CTABanner() {
           <MagneticWrap>
             <a
               href={AQUA_PC_PARTS_URL}
-              className="relative sheen-hover px-[var(--space-8)] py-[var(--space-3)] rounded-xl bg-gradient-to-r from-[var(--color-cyan)] to-[var(--color-emerald)] text-[var(--color-abyss)] font-syne text-[var(--text-lg)] font-bold shadow-[0_10px_24px_rgba(0,212,255,0.24)] hover:shadow-[0_16px_36px_rgba(0,212,255,0.35)] hover:-translate-y-0.5 transition-all duration-300 ease-[var(--ease-premium)] inline-block"
+              className="relative sheen-hover px-[var(--space-8)] py-[var(--space-3)] rounded-xl bg-gradient-to-r from-aqua-cyan to-aqua-emerald text-aqua-abyss font-syne text-[var(--text-lg)] font-bold shadow-[0_10px_24px_rgba(0,212,255,0.24)] hover:shadow-[0_16px_36px_rgba(0,212,255,0.35)] hover:-translate-y-0.5 transition-all duration-300 ease-[var(--ease-premium)] inline-block"
             >
               <span className="relative z-10">Browse {TOTAL_SHOP_ITEMS} Parts Shop</span>
             </a>
@@ -86,7 +89,7 @@ export default function CTABanner() {
           <MagneticWrap strength={0.16}>
             <Link
               href="/contact"
-              className="px-[var(--space-8)] py-[var(--space-3)] rounded-xl bg-[var(--color-deep)] hover:bg-[var(--color-surface)] text-[var(--color-text)] font-syne text-[var(--text-lg)] border border-[var(--color-border)]/30 transition-all duration-300 ease-[var(--ease-premium)] hover:-translate-y-0.5 hover:border-[var(--color-cyan)]/40 inline-block"
+              className="px-[var(--space-8)] py-[var(--space-3)] rounded-xl bg-aqua-deep hover:bg-aqua-surface text-aqua-text font-syne text-[var(--text-lg)] border border-aqua-border/30 transition-all duration-300 ease-[var(--ease-premium)] hover:-translate-y-0.5 hover:border-aqua-cyan/40 inline-block"
             >
               Visit Contact Lab
             </Link>

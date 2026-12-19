@@ -11,8 +11,8 @@ import {
   SITE_LOCATION,
   SITE_PHONE_DISPLAY,
   SITE_PHONE_HREF,
+  SITE_WHATSAPP_URL,
 } from "@/lib/constants";
-import { WHATSAPP_LINK } from "@/lib/shopData";
 
 const WhatsAppIcon = ({ className = "w-5 h-5 shrink-0" }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -22,27 +22,27 @@ const WhatsAppIcon = ({ className = "w-5 h-5 shrink-0" }: { className?: string }
 
 export default function FounderSpotlight() {
   return (
-    <section className="w-full py-[var(--space-24)] px-[var(--container-gutter)] bg-[var(--color-deep)] border-t border-[var(--color-border)]">
+    <section className="w-full py-[var(--space-24)] px-[var(--container-gutter)] bg-aqua-deep border-t border-aqua-border">
       <TiltSpotlightCard
         conicBorder
         maxTilt={1.5}
         className="max-w-[1440px] mx-auto rounded-3xl shadow-[var(--shadow-xl)]"
-        innerClassName="bg-[var(--color-surface)] p-[var(--space-6)] md:p-[var(--space-10)]"
+        innerClassName="bg-aqua-surface p-[var(--space-6)] md:p-[var(--space-10)]"
       >
-        <div className="absolute -right-20 -top-20 w-80 h-80 bg-[var(--color-cyan)]/10 rounded-full blur-[80px] pointer-events-none" />
-        <div className="absolute -left-20 -bottom-20 w-80 h-80 bg-[var(--color-emerald)]/10 rounded-full blur-[80px] pointer-events-none" />
+        <div className="absolute -right-20 -top-20 w-80 h-80 bg-aqua-cyan/10 rounded-full blur-[80px] pointer-events-none" />
+        <div className="absolute -left-20 -bottom-20 w-80 h-80 bg-aqua-emerald/10 rounded-full blur-[80px] pointer-events-none" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-[var(--container-gutter)] items-center relative z-10">
           {/* Founder Photo */}
           <motion.div variants={fadeUpVariants} custom={0} className="lg:col-span-4 flex justify-center">
-            <div className="relative w-64 h-80 sm:w-72 sm:h-96 rounded-2xl overflow-hidden bg-[var(--color-deep)] border-2 border-[var(--color-cyan)]/30 shadow-[var(--shadow-xl)] group/photo hover:border-[var(--color-cyan)]/60 transition-colors duration-300">
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-abyss)] via-transparent to-transparent opacity-75" />
+            <div className="relative w-64 h-80 sm:w-72 sm:h-96 rounded-2xl overflow-hidden bg-aqua-deep border-2 border-aqua-cyan/30 shadow-[var(--shadow-xl)] group/photo hover:border-aqua-cyan/60 transition-colors duration-300">
+              <div className="absolute inset-0 bg-gradient-to-t from-aqua-abyss via-transparent to-transparent opacity-75" />
               <div className="absolute inset-0 opacity-0 group-hover/photo:opacity-100 transition-opacity duration-500 overflow-hidden rounded-2xl scan-overlay" />
-              <div className="absolute bottom-3 inset-x-3 p-2.5 rounded-xl bg-[var(--color-surface)]/90 backdrop-blur-md border border-[var(--color-cyan)]/20 text-center">
-                <span className="block font-syne text-[var(--text-lg)] text-[var(--color-text)] font-bold">
+              <div className="absolute bottom-3 inset-x-3 p-2.5 rounded-xl bg-aqua-surface/90 backdrop-blur-md border border-aqua-cyan/20 text-center">
+                <span className="block font-syne text-[var(--text-lg)] text-aqua-text font-bold">
                   {SITE_FOUNDER}
                 </span>
-                <span className="font-mono text-[11px] text-[var(--color-emerald)]">
+                <span className="font-mono text-[11px] text-aqua-emerald">
                   Founder &amp; Hardware Specialist
                 </span>
               </div>
@@ -56,40 +56,40 @@ export default function FounderSpotlight() {
             className="lg:col-span-8 flex flex-col gap-[var(--space-4)]"
           >
             <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-[var(--color-cyan)]/10 text-[var(--color-cyan)] font-mono text-[var(--text-xs)] uppercase font-bold border border-[var(--color-cyan)]/20">
+              <span className="px-3 py-1 rounded-full bg-aqua-cyan/10 text-aqua-cyan font-mono text-[var(--text-xs)] uppercase font-bold border border-aqua-cyan/20">
                 OUR FOUNDER &amp; COMMITMENT
               </span>
-              <span className="text-[var(--color-text-dim)] font-mono text-[var(--text-xs)]">EST. {SITE_FOUNDED_DATE}</span>
+              <span className="text-aqua-text-dim font-mono text-[var(--text-xs)]">EST. {SITE_FOUNDED_DATE}</span>
             </div>
 
-            <h2 className="font-syne text-[clamp(1.5rem,2.8vw,2.35rem)] text-[var(--color-text)] font-bold leading-[1.12]">
+            <h2 className="font-syne text-[clamp(1.5rem,2.8vw,2.35rem)] text-aqua-text font-bold leading-[1.12]">
               &ldquo;We treat every computer like a masterwork of engineering.&rdquo;
             </h2>
 
-            <p className="text-[var(--text-lg)] text-[var(--color-text-muted)] leading-relaxed">
-              Founded on <strong className="text-[var(--color-text)]">{SITE_FOUNDED_DATE}</strong> in{" "}
-              <strong className="text-[var(--color-text)]">{SITE_LOCATION}</strong> by{" "}
-              <strong className="text-[var(--color-text)]">{SITE_FOUNDER}</strong>, {SITE_NAME} is built on an unwavering commitment to authenticity. We reject overpriced inferior hardware and unreliable repairs.
+            <p className="text-[var(--text-lg)] text-aqua-text-muted leading-relaxed">
+              Founded on <strong className="text-aqua-text">{SITE_FOUNDED_DATE}</strong> in{" "}
+              <strong className="text-aqua-text">{SITE_LOCATION}</strong> by{" "}
+              <strong className="text-aqua-text">{SITE_FOUNDER}</strong>, {SITE_NAME} is built on an unwavering commitment to authenticity. We reject overpriced inferior hardware and unreliable repairs.
             </p>
 
-            <p className="text-[var(--text-lg)] text-[var(--color-text-muted)] leading-relaxed">
+            <p className="text-[var(--text-lg)] text-aqua-text-muted leading-relaxed">
               Whether you need a rock-solid workstation, a high-FPS competitive esports machine, or verified Grade-A components delivered to your doorstep, we provide direct guidance, honest pricing, and personal warranty support.
             </p>
 
             <div className="flex flex-wrap items-center gap-[var(--space-4)] pt-[var(--space-2)]">
               <Link
                 href="/about"
-                className="relative px-[var(--space-6)] py-[var(--space-3)] rounded-xl bg-gradient-to-r from-[var(--color-cyan)] to-[var(--color-emerald)] text-[var(--color-abyss)] font-syne text-[var(--text-lg)] font-bold shadow-[0_10px_24px_rgba(0,212,255,0.24)] hover:shadow-[0_16px_36px_rgba(0,212,255,0.35)] transition-all hover:-translate-y-0.5 overflow-hidden group/btn"
+                className="relative px-[var(--space-6)] py-[var(--space-3)] rounded-xl bg-gradient-to-r from-aqua-cyan to-aqua-emerald text-aqua-abyss font-syne text-[var(--text-lg)] font-bold shadow-[0_10px_24px_rgba(0,212,255,0.24)] hover:shadow-[0_16px_36px_rgba(0,212,255,0.35)] transition-all hover:-translate-y-0.5 overflow-hidden group/btn"
               >
                 <span className="absolute inset-0 animate-shimmer opacity-0 group-hover/btn:opacity-100 transition-opacity" style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent)" }} />
                 <span className="relative z-10">Read Our Full Story</span>
               </Link>
 
               <a
-                href={WHATSAPP_LINK}
+                href={SITE_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-[var(--space-6)] py-[var(--space-3)] rounded-xl bg-[var(--color-wa)]/15 hover:bg-[var(--color-wa)]/25 text-[var(--color-wa)] font-syne text-[var(--text-lg)] font-semibold border border-[var(--color-wa)]/30 transition-all flex items-center gap-2 hover:-translate-y-0.5"
+                className="px-[var(--space-6)] py-[var(--space-3)] rounded-xl bg-aqua-wa/15 hover:bg-aqua-wa/25 text-aqua-wa font-syne text-[var(--text-lg)] font-semibold border border-aqua-wa/30 transition-all flex items-center gap-2 hover:-translate-y-0.5"
               >
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>Chat with Founder</span>
@@ -97,9 +97,9 @@ export default function FounderSpotlight() {
 
               <a
                 href={SITE_PHONE_HREF}
-                className="px-[var(--space-6)] py-[var(--space-3)] rounded-xl bg-[var(--color-deep)] hover:bg-[var(--color-surface)] text-[var(--color-text)] font-syne text-[var(--text-lg)] font-semibold border border-[var(--color-border)]/30 transition-all flex items-center gap-1.5 hover:-translate-y-0.5"
+                className="px-[var(--space-6)] py-[var(--space-3)] rounded-xl bg-aqua-deep hover:bg-aqua-surface text-aqua-text font-syne text-[var(--text-lg)] font-semibold border border-aqua-border/30 transition-all flex items-center gap-1.5 hover:-translate-y-0.5"
               >
-                <span className="material-symbols-outlined text-[18px] text-[var(--color-cyan)]">call</span>
+                <span className="material-symbols-outlined text-[18px] text-aqua-cyan">call</span>
                 <span>{SITE_PHONE_DISPLAY}</span>
               </a>
             </div>

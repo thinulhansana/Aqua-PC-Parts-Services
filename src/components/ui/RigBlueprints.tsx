@@ -4,8 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { TiltSpotlightCard, CircularGauge, fadeUpVariants, fadeInVariants, scaleInVariants, EASE_PREMIUM, MagneticWrap } from "@/components/ui/MotionPrimitives";
-import { AQUA_PC_PARTS_URL } from "@/lib/constants";
-import { WHATSAPP_LINK, buildWhatsAppUrl } from "@/lib/shopData";
+import { SITE_WHATSAPP_URL, AQUA_PC_PARTS_URL } from "@/lib/constants";
 
 const WhatsAppIcon = ({ className = "w-5 h-5 shrink-0" }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -84,17 +83,17 @@ export default function RigBlueprints() {
   const activeBlueprint = RIG_BLUEPRINTS.find((b) => b.id === blueprintId) ?? RIG_BLUEPRINTS[1];
 
   return (
-    <section className="w-full py-[var(--space-24)] px-[var(--container-gutter)] bg-[var(--color-abyss)] border-t border-[var(--color-border)]">
+    <section className="w-full py-[var(--space-24)] px-[var(--container-gutter)] bg-aqua-abyss border-t border-aqua-border">
       <div className="max-w-[1440px] mx-auto flex flex-col gap-[var(--space-10)]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-[var(--space-4)]">
           <motion.div variants={fadeUpVariants} custom={0}>
-            <span className="font-mono text-[var(--text-xs)] text-[var(--color-cyan)] uppercase tracking-widest block mb-1">
+            <span className="font-mono text-[var(--text-xs)] text-aqua-cyan uppercase tracking-widest block mb-1">
               // INTERACTIVE BUILD ARCHITECT
             </span>
-            <h2 className="font-syne text-[clamp(1.75rem,3.1vw,2.55rem)] text-[var(--color-text)] font-bold tracking-[-0.025em] leading-[1.12]">
+            <h2 className="font-syne text-[clamp(1.75rem,3.1vw,2.55rem)] text-aqua-text font-bold tracking-[-0.025em] leading-[1.12]">
               Custom Rig Tier Blueprints
             </h2>
-            <p className="text-[var(--text-lg)] text-[var(--color-text-muted)] max-w-xl mt-1">
+            <p className="text-[var(--text-lg)] text-aqua-text-muted max-w-xl mt-1">
               Preview balanced gaming and creator builds tuned in our Embilipitiya lab—complete with thermal headroom, benchmark validation, and instant WhatsApp quotation.
             </p>
           </motion.div>
@@ -103,7 +102,7 @@ export default function RigBlueprints() {
           <motion.div
             variants={fadeInVariants}
             custom={1}
-            className="flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-[var(--color-deep)] border border-[var(--color-border)]/20 w-fit"
+            className="flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-aqua-deep border border-aqua-border/20 w-fit"
           >
             {RIG_BLUEPRINTS.map((tier) => {
               const isSelected = blueprintId === tier.id;
@@ -114,14 +113,14 @@ export default function RigBlueprints() {
                   onClick={() => setBlueprintId(tier.id)}
                   className={`relative z-10 px-4 py-2 rounded-lg font-syne text-[var(--text-sm)] font-semibold transition-colors ${
                     isSelected
-                      ? "text-[var(--color-abyss)]"
-                      : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+                      ? "text-aqua-abyss"
+                      : "text-aqua-text-muted hover:text-aqua-text"
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="rig-blueprint-tab"
-                      className="absolute inset-0 rounded-lg bg-gradient-to-r from-[var(--color-cyan)] to-[var(--color-emerald)] shadow-sm -z-10"
+                      className="absolute inset-0 rounded-lg bg-gradient-to-r from-aqua-cyan to-aqua-emerald shadow-sm -z-10"
                       transition={{ type: "spring", stiffness: 360, damping: 32 }}
                     />
                   )}
@@ -137,7 +136,7 @@ export default function RigBlueprints() {
             conicBorder
             maxTilt={1.5}
             className="rounded-3xl shadow-[var(--shadow-xl)]"
-            innerClassName="bg-[var(--color-deep)] p-[var(--space-6)] md:p-[var(--space-10)] relative"
+            innerClassName="bg-aqua-deep p-[var(--space-6)] md:p-[var(--space-10)] relative"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -151,19 +150,19 @@ export default function RigBlueprints() {
                 {/* Left: Overview & 4 Hardware Specs */}
                 <div className="lg:col-span-7 flex flex-col gap-[var(--space-4)]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-[var(--color-cyan)]/15 text-[var(--color-cyan)] font-mono text-[11px] font-bold border border-[var(--color-cyan)]/25">
+                    <span className="px-3 py-1 rounded-full bg-aqua-cyan/15 text-aqua-cyan font-mono text-[11px] font-bold border border-aqua-cyan/25">
                       {activeBlueprint.tag}
                     </span>
-                    <span className="px-3 py-1 rounded-full bg-[var(--color-emerald)]/10 text-[var(--color-emerald)] font-mono text-[11px] font-semibold border border-[var(--color-emerald)]/20">
+                    <span className="px-3 py-1 rounded-full bg-aqua-emerald/10 text-aqua-emerald font-mono text-[11px] font-semibold border border-aqua-emerald/20">
                       24H BURN-IN CERTIFIED
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="font-syne text-[clamp(1.5rem,2.5vw,2rem)] text-[var(--color-text)] font-bold">
+                    <h3 className="font-syne text-[clamp(1.5rem,2.5vw,2rem)] text-aqua-text font-bold">
                       {activeBlueprint.title}
                     </h3>
-                    <p className="text-[var(--text-lg)] text-[var(--color-text-muted)] mt-1 leading-relaxed">
+                    <p className="text-[var(--text-lg)] text-aqua-text-muted mt-1 leading-relaxed">
                       {activeBlueprint.summary}
                     </p>
                   </div>
@@ -172,18 +171,18 @@ export default function RigBlueprints() {
                     {activeBlueprint.specs.map((spec) => (
                       <div
                         key={spec.label}
-                        className="p-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)]/15 flex items-center gap-3 hover:border-[var(--color-cyan)]/35 transition-colors"
+                        className="p-3 rounded-xl bg-aqua-surface border border-aqua-border/15 flex items-center gap-3 hover:border-aqua-cyan/35 transition-colors"
                       >
-                        <div className="w-10 h-10 rounded-lg bg-[var(--color-cyan)]/10 text-[var(--color-cyan)] flex items-center justify-center shrink-0 border border-[var(--color-cyan)]/20">
+                        <div className="w-10 h-10 rounded-lg bg-aqua-cyan/10 text-aqua-cyan flex items-center justify-center shrink-0 border border-aqua-cyan/20">
                           <span className="material-symbols-outlined text-[20px]">
                             {spec.icon}
                           </span>
                         </div>
                         <div className="min-w-0">
-                          <span className="block font-mono text-[10px] uppercase text-[var(--color-text-dim)]">
+                          <span className="block font-mono text-[10px] uppercase text-aqua-text-dim">
                             {spec.label}
                           </span>
-                          <span className="block font-syne text-[var(--text-sm)] font-semibold text-[var(--color-text)] truncate">
+                          <span className="block font-syne text-[var(--text-sm)] font-semibold text-aqua-text truncate">
                             {spec.value}
                           </span>
                         </div>
@@ -194,10 +193,10 @@ export default function RigBlueprints() {
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <MagneticWrap>
                       <a
-                        href={`${WHATSAPP_LINK}?text=${encodeURIComponent(activeBlueprint.whatsappText)}`}
+                        href={`${SITE_WHATSAPP_URL}?text=${encodeURIComponent(activeBlueprint.whatsappText)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="sheen-hover inline-flex items-center gap-2 px-[var(--space-6)] py-3 rounded-xl bg-[var(--color-wa)] hover:bg-[var(--color-wa-hover)] text-white font-syne text-[var(--text-lg)] font-bold shadow-[0_10px_24px_rgba(37,211,102,0.35)] hover:shadow-[0_16px_36px_rgba(37,211,102,0.45)] hover:-translate-y-0.5 transition-all"
+                        className="sheen-hover inline-flex items-center gap-2 px-[var(--space-6)] py-3 rounded-xl bg-aqua-wa hover:bg-aqua-wa-hover text-white font-syne text-[var(--text-lg)] font-bold shadow-[0_10px_24px_rgba(37,211,102,0.35)] hover:shadow-[0_16px_36px_rgba(37,211,102,0.45)] hover:-translate-y-0.5 transition-all"
                       >
                         <WhatsAppIcon className="w-4 h-4 shrink-0" />
                         <span>Request {activeBlueprint.label} Quote</span>
@@ -205,7 +204,7 @@ export default function RigBlueprints() {
                     </MagneticWrap>
                     <a
                       href={AQUA_PC_PARTS_URL}
-                      className="inline-flex items-center gap-1.5 px-[var(--space-6)] py-3 rounded-xl bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text)] font-syne text-[var(--text-lg)] font-semibold border border-[var(--color-border)]/30 hover:border-[var(--color-cyan)]/40 transition-all"
+                      className="inline-flex items-center gap-1.5 px-[var(--space-6)] py-3 rounded-xl bg-aqua-surface hover:bg-aqua-surface-hover text-aqua-text font-syne text-[var(--text-lg)] font-semibold border border-aqua-border/30 hover:border-aqua-cyan/40 transition-all"
                     >
                       <span>Customize Parts</span>
                       <span className="material-symbols-outlined text-[18px]">tune</span>
@@ -214,12 +213,12 @@ export default function RigBlueprints() {
                 </div>
 
                 {/* Right: Animated Circular SVG Gauges */}
-                <div className="lg:col-span-5 flex flex-col gap-[var(--space-4)] p-[var(--space-6)] rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)]/20">
-                  <div className="flex items-center justify-between pb-2 border-b border-[var(--color-border)]/15">
-                    <span className="font-mono text-[var(--text-xs)] text-[var(--color-cyan)] uppercase font-bold">
+                <div className="lg:col-span-5 flex flex-col gap-[var(--space-4)] p-[var(--space-6)] rounded-2xl bg-aqua-surface border border-aqua-border/20">
+                  <div className="flex items-center justify-between pb-2 border-b border-aqua-border/15">
+                    <span className="font-mono text-[var(--text-xs)] text-aqua-cyan uppercase font-bold">
                       LAB BENCHMARK TELEMETRY
                     </span>
-                    <span className="font-mono text-[11px] text-[var(--color-emerald)]">VERIFIED PROFILE</span>
+                    <span className="font-mono text-[11px] text-aqua-emerald">VERIFIED PROFILE</span>
                   </div>
 
                   <div className="grid grid-cols-3 gap-3 py-2">
@@ -243,11 +242,11 @@ export default function RigBlueprints() {
                     />
                   </div>
 
-                  <div className="p-3 rounded-xl bg-[var(--color-deep)] border border-[var(--color-border)]/15 flex items-center justify-between text-[var(--text-sm)]">
-                    <span className="text-[var(--color-text-muted)] font-mono text-[11px]">
+                  <div className="p-3 rounded-xl bg-aqua-deep border border-aqua-border/15 flex items-center justify-between text-[var(--text-sm)]">
+                    <span className="text-aqua-text-muted font-mono text-[11px]">
                       Cable Management &amp; BIOS Tuning
                     </span>
-                    <span className="font-mono text-[11px] text-[var(--color-cyan)] font-bold">INCLUDED</span>
+                    <span className="font-mono text-[11px] text-aqua-cyan font-bold">INCLUDED</span>
                   </div>
                 </div>
               </motion.div>

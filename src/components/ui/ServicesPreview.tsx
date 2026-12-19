@@ -40,20 +40,20 @@ const ACCENT_COLORS = {
 
 export default function ServicesPreview() {
   return (
-    <section className="w-full py-[var(--space-24)] px-[var(--container-gutter)] bg-[var(--color-abyss)] border-t border-[var(--color-border)]">
+    <section className="w-full py-[var(--space-24)] px-[var(--container-gutter)] bg-aqua-abyss border-t border-aqua-border">
       <div className="max-w-[1440px] mx-auto flex flex-col gap-[var(--space-10)]">
         <motion.div
           variants={fadeUpVariants}
           custom={0}
           className="text-center max-w-2xl mx-auto flex flex-col gap-[var(--space-3)]"
         >
-          <span className="font-mono text-[var(--text-xs)] text-[var(--color-emerald)] uppercase tracking-widest">
+          <span className="font-mono text-[var(--text-xs)] text-aqua-emerald uppercase tracking-widest">
             // EXPERT LAB CAPABILITIES
           </span>
-          <h2 className="font-syne text-[clamp(1.75rem,3.1vw,2.55rem)] text-[var(--color-text)] font-bold tracking-[-0.025em] leading-[1.12]">
+          <h2 className="font-syne text-[clamp(1.75rem,3.1vw,2.55rem)] text-aqua-text font-bold tracking-[-0.025em] leading-[1.12]">
             More than Parts. Complete Engineering Solutions.
           </h2>
-          <p className="text-[var(--text-lg)] text-[var(--color-text-muted)]">
+          <p className="text-[var(--text-lg)] text-aqua-text-muted">
             From assembling showpiece rigs to performing micro-soldering on damaged traces, we handle every hardware challenge with laboratory care.
           </p>
         </motion.div>
@@ -65,7 +65,7 @@ export default function ServicesPreview() {
               <motion.div key={srv.title} variants={fadeUpVariants} custom={i}>
                 <SpotlightCard
                   glowColor={colors.hover}
-                  className="p-[var(--space-6)] rounded-2xl bg-[var(--color-surface)] flex flex-col justify-between border border-[var(--color-border)]/15 hover:border-[var(--color-cyan)]/40 shadow-[var(--shadow-md)] hover:shadow-[var(--shadow-xl)] hover:-translate-y-2 transition-all duration-300 ease-[var(--ease-premium)] card-glow h-full"
+                  className="p-[var(--space-6)] rounded-2xl bg-aqua-surface flex flex-col justify-between border border-aqua-border/15 hover:border-aqua-cyan/40 shadow-[var(--shadow-md)] hover:shadow-[var(--shadow-xl)] hover:-translate-y-2 transition-all duration-300 ease-[var(--ease-premium)] card-glow h-full"
                 >
                   <div className="flex flex-col gap-[var(--space-4)] relative z-10">
                     <div className="flex items-center justify-between">
@@ -74,24 +74,24 @@ export default function ServicesPreview() {
                       >
                         <span className="material-symbols-outlined text-[24px]">{srv.icon}</span>
                       </div>
-                      <span className="font-mono text-[10px] text-[var(--color-cyan)] uppercase font-bold tracking-wider">
+                      <span className="font-mono text-[10px] text-aqua-cyan uppercase font-bold tracking-wider">
                         {srv.tag}
                       </span>
                     </div>
                     <div>
-                      <h3 className="font-syne text-[var(--text-xl)] text-[var(--color-text)] mb-2 group-hover:text-[var(--color-cyan)] transition-colors">
+                      <h3 className="font-syne text-[var(--text-xl)] text-aqua-text mb-2 group-hover:text-aqua-cyan transition-colors">
                         {srv.title}
                       </h3>
-                      <p className="text-[var(--text-lg)] text-[var(--color-text-muted)] leading-relaxed">
+                      <p className="text-[var(--text-lg)] text-aqua-text-muted leading-relaxed">
                         {srv.desc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-[var(--space-6)] mt-[var(--space-4)] border-t border-[var(--color-border)]/10 relative z-10">
+                  <div className="pt-[var(--space-6)] mt-[var(--space-4)] border-t border-aqua-border/10 relative z-10">
                     <Link
                       href={srv.link}
-                      className="inline-flex items-center gap-1.5 text-[var(--color-cyan)] hover:text-[var(--color-cyan-strong)] font-syne text-[var(--text-lg)] font-semibold transition-colors group/link"
+                      className="inline-flex items-center gap-1.5 text-aqua-cyan hover:text-aqua-cyan-strong font-syne text-[var(--text-lg)] font-semibold transition-colors group/link"
                     >
                       <span>Learn More</span>
                       <span className="material-symbols-outlined text-[16px] group-hover/link:translate-x-2 transition-transform duration-300">
