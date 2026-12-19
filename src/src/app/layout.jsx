@@ -41,7 +41,7 @@ export default function RootLayout({ children }) {
         {/* No Material Symbols — using Lucide React only */}
         {/* <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" /> */}
 
-        <style>
+        <style>{`
           /* Prevent FOUC — set fonts immediately */
           html {
             -webkit-font-smoothing: antialiased;
@@ -65,7 +65,7 @@ export default function RootLayout({ children }) {
           .italic {
             font-style: italic;
           }
-        </style>
+        `}</style>
       </head>
 
       <body className="min-h-screen bg-[var(--page-bg)] text-[var(--ink)] antialiased">
@@ -78,11 +78,11 @@ export default function RootLayout({ children }) {
         <div className="progress-bar" />
 
         {/* Root with motion state */}
-        <html
+        <div
           data-motion={children.props?.motionEnabled ? "on" : "off"}
           style={{ transition: 'none' }}
+          className="relative"
         >
-          <body className="relative">
             {/* Motion Switch Provider */}
             <MotionProvider />
 
@@ -98,7 +98,8 @@ export default function RootLayout({ children }) {
 
             {/* Floating Actions */}
             {/* <FloatingActions /> */}
-          </body>
-        </html>
-      );
+        </div>
+      </body>
+    </html>
+  );
 }

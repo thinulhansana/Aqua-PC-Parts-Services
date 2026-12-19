@@ -44,9 +44,9 @@ export default function Header({ setMotionEnabled }) {
           {/* Left: Wordmark + Nav */}
           <div className="flex items-center gap-4">
             {/* Wordmark with superscript ® */}
-            <Link href="/" className="flex items-center gap-2" style="color: var(--color-ink);">
+            <Link href="/" className="flex items-center gap-2" style={{ color: "var(--color-ink)" }}>
               <span className="text-2xl font-extrabold tracking-tight">PORTFOLIO</span>
-              <span className="text-[0.6em] mt-[-2px]" style="color: var(--color-coral);">®</span>
+              <span className="text-[0.6em] mt-[-2px]" style={{ color: "var(--color-coral)" }}>®</span>
             </Link>
 
             {/* Nav Links - matches sections */}
@@ -90,7 +90,7 @@ export default function Header({ setMotionEnabled }) {
             </button>
           </div>
         </motion.div>
-      </header>
+      </div>
 
       {/* Mobile Menu */}
       <AnimatePresence>
@@ -106,7 +106,7 @@ export default function Header({ setMotionEnabled }) {
             aria-label="Close menu"
           >
             <div className="w-8 h-8 text-[var(--color-coral)] mb-6 cursor-pointer flex items-center justify-center" onClick={() => setMobileOpen(false)}>
-              <i className="ph ph-x" style="font-size: 24px;"></i>
+              <i className="ph ph-x" style={{ fontSize: "24px" }}></i>
             </div>
             <nav className="flex flex-col gap-6 w-full">
               <Link href="#work" className="nav-link text-h4" onClick={() => setMobileOpen(false)}>Work</Link>
@@ -116,7 +116,7 @@ export default function Header({ setMotionEnabled }) {
             </nav>
             <div className="mt-8 w-full max-w-md">
               <a href="mailto:alex@riverchen.dev" className="flex items-center gap-2 text-[var(--color-coral)] font-medium">
-                <i className="ph ph-envelope" style="font-size: 20px;"></i>
+                <i className="ph ph-envelope" style={{ fontSize: "20px" }}></i>
                 alex@riverchen.dev
               </a>
             </div>

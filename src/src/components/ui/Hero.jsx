@@ -59,9 +59,9 @@ export default function Hero({ setMotionEnabled }) {
           alt="Portrait"
           width={300}
           height={400}
-          className="rounded-3xl object-cover filter brightness-100 transition-all duration-700 ${
+          className={`rounded-3xl object-cover filter brightness-100 transition-all duration-700 ${
             inView ? "hover:scale-[1.02] transition-transform" : ""
-          }"
+          }`}
           style={{ transition: "transform 0.3s ease" }}
         />
         <div>
@@ -108,7 +108,7 @@ export default function Hero({ setMotionEnabled }) {
       >
         <span className="relative z-10">See my work</span>
         <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity" />
-      </button>
+      </motion.button>
     </section>
   );
 }

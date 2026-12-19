@@ -44,12 +44,12 @@ export default function ToolsRail({ setMotionEnabled }) {
                 className={`rounded-md text-xs font-medium transition-colors ${
                   isActive
                     ? "text-[var(--coral)] bg-[var(--coral)/15]"
-                    : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--panel-bg)/50]"}
-                }>
-                  {cat.name}{" "}
-                  <span className="text-[10px] opacity-60 ml-1">({cat.count})</span>
-                </button>
-              );
+                    : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--panel-bg)/50]"
+                }`}
+              >
+                {cat.name}{" "}
+                <span className="text-[10px] opacity-60 ml-1">({cat.count})</span>
+              </button>
             );
           })}
         </div>
@@ -62,9 +62,9 @@ export default function ToolsRail({ setMotionEnabled }) {
             aria-label={isPaused ? "Resume auto-slide" : "Pause auto-slide"}
           >
             <motion.span
-              className="material-symbols-outlined text-[18px] ${
+              className={`material-symbols-outlined text-[18px] ${
                 isPaused ? "play_arrow" : "pause"
-              }"
+              }`}
             />
           </button>
 

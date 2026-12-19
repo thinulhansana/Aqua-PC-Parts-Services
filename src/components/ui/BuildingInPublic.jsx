@@ -54,7 +54,7 @@ function MarqueeRow({ items, direction, speed, className, setMotionEnabled, paus
         onFocus={() => trackRef.current && (trackRef.current.style.animationPlayState = "paused")}
         onBlur={() => trackRef.current && setMotionEnabled && (trackRef.current.style.animationPlayState = "running")}
       >
-        {duplicated ? [...items, ...items] : [...items, ...items]}.map((item, i) => (
+        {(duplicated ? [...items, ...items] : [...items, ...items]).map((item, i) => (
           <motion.span
             key={`${direction}-${i}`}
             className="inline-flex items-center gap-4 px-6 py-4"

@@ -137,11 +137,11 @@ export default function WorkArchive({ setMotionEnabled }) {
                   isActive
                     ? "text-[var(--coral)] bg-[var(--coral)/10] border border-[var(--coral)/20]"
                     : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--panel-bg)/50]"
-                }>
-                  {cat.name}{" "}
-                  <span className="ml-1 text-xs font-bold">{cat.count}</span>
-                </button>
-              );
+                }`}
+              >
+                {cat.name}{" "}
+                <span className="ml-1 text-xs font-bold">{cat.count}</span>
+              </button>
             );
           })}
         </div>
